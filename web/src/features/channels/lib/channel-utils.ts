@@ -369,7 +369,7 @@ type TFunction = (key: string, options?: { value?: number | string }) => string
  * Pass `t` from useTranslation() for i18n (e.g. "Not tested", "{{value}}ms", "{{value}}s").
  */
 export function formatResponseTime(timeMs: number, t?: TFunction): string {
-  if (timeMs === 0) {
+  if (!Number.isFinite(timeMs) || timeMs <= 0) {
     return t ? t('Not tested') : 'Not tested'
   }
   if (timeMs < 1000) {
@@ -384,7 +384,7 @@ export function formatResponseTime(timeMs: number, t?: TFunction): string {
  * Get response time performance rating
  */
 export function getResponseTimeConfig(timeMs: number) {
-  if (timeMs === 0) {
+  if (!Number.isFinite(timeMs) || timeMs <= 0) {
     return RESPONSE_TIME_CONFIG.UNKNOWN
   }
   if (timeMs <= RESPONSE_TIME_THRESHOLDS.EXCELLENT) {
@@ -395,9 +395,6 @@ export function getResponseTimeConfig(timeMs: number) {
   }
   if (timeMs <= RESPONSE_TIME_THRESHOLDS.FAIR) {
     return RESPONSE_TIME_CONFIG.FAIR
-  }
-  if (timeMs <= RESPONSE_TIME_THRESHOLDS.POOR) {
-    return RESPONSE_TIME_CONFIG.POOR
   }
   return RESPONSE_TIME_CONFIG.POOR
 }

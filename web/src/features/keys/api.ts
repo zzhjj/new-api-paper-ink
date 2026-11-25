@@ -49,6 +49,9 @@ export async function searchApiKeys(
   const queryParams = new URLSearchParams()
   if (keyword) queryParams.set('keyword', keyword)
   if (token) queryParams.set('token', token)
+  for (const status of params.statuses ?? []) {
+    queryParams.append('status', status)
+  }
   if (p != null) queryParams.set('p', String(p))
   if (size != null) queryParams.set('size', String(size))
   const res = await api.get(`/api/token/search?${queryParams.toString()}`)

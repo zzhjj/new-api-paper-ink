@@ -2,6 +2,7 @@ package controller
 
 import (
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -150,7 +151,21 @@ func SearchTokens(c *gin.Context) {
 
 	pageInfo := common.GetPageQuery(c)
 
-	tokens, total, err := model.SearchUserTokens(userId, keyword, token, pageInfo.GetStartIdx(), pageInfo.GetPageSize())
+	statuses := make([]int, 0, 4)
+	for _, value := range c.QueryArray("status") {
+		if value == "" {
+			continue
+		}
+		status, err := strconv.Atoi(value)
+		if err != nil || status < common.TokenStatusEnabled || status > common.TokenStatusExhausted {
+			common.ApiErrorT(c, "Invalid parameters")
+			return
+		}
+		if !slices.Contains(statuses, status) {
+			statuses = append(statuses, status)
+		}
+	}
+	tokens, total, err := model.SearchUserTokensWithStatus(userId, keyword, token, pageInfo.GetStartIdx(), pageInfo.GetPageSize(), statuses)
 	if err != nil {
 		common.ApiError(c, err)
 		return

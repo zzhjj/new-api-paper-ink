@@ -16,7 +16,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { type StatusBadgeProps } from '@/components/status-badge'
+import type { StatusBadgeProps } from '@/components/status-badge'
+
+import type { ApiKey } from './types'
 
 // ============================================================================
 // API Key Status Configuration
@@ -58,6 +60,28 @@ export const API_KEY_STATUSES: Record<
     value: API_KEY_STATUS.EXHAUSTED,
   },
 } as const
+
+export function isApiKeyExpired(expiredTime: number, nowMs: number): boolean {
+  return expiredTime !== -1 && expiredTime < Math.floor(nowMs / 1000)
+}
+
+// ValidateUserToken checks stored status first, then expiry, then finite quota.
+// Do not use the derived status in update requests.
+export function getEffectiveApiKeyStatus(key: ApiKey, nowMs: number): number {
+  if (key.status !== API_KEY_STATUS.ENABLED) return key.status
+  if (isApiKeyExpired(key.expired_time, nowMs)) return API_KEY_STATUS.EXPIRED
+  if (!key.unlimited_quota && key.remain_quota <= 0) {
+    return API_KEY_STATUS.EXHAUSTED
+  }
+  return API_KEY_STATUS.ENABLED
+}
+
+export function getApiKeyStatusBadge(status: number) {
+  return API_KEY_STATUSES[status] ?? {
+    label: 'Unknown',
+    variant: 'neutral' as const,
+  }
+}
 
 export const API_KEY_STATUS_OPTIONS = Object.values(API_KEY_STATUSES).map(
   (config) => ({

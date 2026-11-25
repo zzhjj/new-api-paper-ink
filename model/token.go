@@ -160,7 +160,13 @@ func validateLikePattern(input string) error {
 
 const searchHardLimit = 100
 
-func SearchUserTokens(userId int, keyword string, token string, offset int, limit int) (tokens []*Token, total int64, err error) {
+func SearchUserTokens(userId int, keyword string, token string, offset int, limit int) ([]*Token, int64, error) {
+	return SearchUserTokensWithStatus(userId, keyword, token, offset, limit, nil)
+}
+
+// SearchUserTokensWithStatus filters by effective, not persisted, status. The
+// same predicate and timestamp are used for the count and the requested page.
+func SearchUserTokensWithStatus(userId int, keyword, token string, offset, limit int, statuses []int) (tokens []*Token, total int64, err error) {
 	// model 层强制截断
 	if limit <= 0 || limit > searchHardLimit {
 		limit = searchHardLimit
@@ -188,6 +194,16 @@ func SearchUserTokens(userId int, keyword string, token string, offset int, limi
 	}
 
 	baseQuery := DB.Model(&Token{}).Where("user_id = ?", userId)
+	if len(statuses) > 0 {
+		// Match ValidateUserToken without updating the token: only enabled
+		// tokens can acquire a derived status, and expiry precedes exhaustion.
+		baseQuery = baseQuery.Where(`(CASE
+			WHEN COALESCE(status, 0) <> ? THEN status
+			WHEN expired_time IS NULL OR (expired_time <> -1 AND expired_time < ?) THEN ?
+			WHEN (unlimited_quota IS NULL OR unlimited_quota = ?) AND COALESCE(remain_quota, 0) <= 0 THEN ?
+			ELSE status END) IN ?`, common.TokenStatusEnabled, common.GetTimestamp(),
+			common.TokenStatusExpired, false, common.TokenStatusExhausted, statuses)
+	}
 
 	// 非空才加 LIKE 条件，空则跳过（不过滤该字段）
 	if keyword != "" {

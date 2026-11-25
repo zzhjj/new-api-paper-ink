@@ -48,8 +48,9 @@ import { getApiKeys, searchApiKeys } from '../api'
 import {
   API_KEY_STATUS,
   API_KEY_STATUS_OPTIONS,
-  API_KEY_STATUSES,
   ERROR_MESSAGES,
+  getApiKeyStatusBadge,
+  getEffectiveApiKeyStatus,
 } from '../constants'
 import type { ApiKey } from '../types'
 import { ApiKeyQuotaCell } from './api-key-quota-cell'
@@ -70,10 +71,6 @@ const API_KEYS_MOBILE_SKELETON_IDS = Array.from(
   { length: 5 },
   (_, index) => `api-key-mobile-skeleton-${index + 1}`
 )
-
-function isDisabledApiKeyRow(apiKey: ApiKey) {
-  return apiKey.status !== API_KEY_STATUS.ENABLED
-}
 
 function ApiKeysMobileSkeleton() {
   return (
@@ -136,7 +133,8 @@ function ApiKeysMobileList({
     <div className='min-w-0 space-y-3'>
       {rows.map((row) => {
         const apiKey = row.original
-        const statusConfig = API_KEY_STATUSES[apiKey.status]
+        const effectiveStatus = getEffectiveApiKeyStatus(apiKey, now)
+        const statusConfig = getApiKeyStatusBadge(effectiveStatus)
         const groupCell = row
           .getAllCells()
           .find((cell) => cell.column.id === 'group')
@@ -149,7 +147,7 @@ function ApiKeysMobileList({
             key={row.id}
             className={cn(
               'border-border/60 bg-card min-w-0 space-y-2 rounded-xl border p-3.5 text-xs leading-4',
-              isDisabledApiKeyRow(apiKey) && DISABLED_ROW_MOBILE
+              effectiveStatus !== API_KEY_STATUS.ENABLED && DISABLED_ROW_MOBILE
             )}
           >
             <div className='flex items-start justify-between gap-3'>
@@ -158,14 +156,12 @@ function ApiKeysMobileList({
                   {apiKey.name}
                 </div>
               </div>
-              {statusConfig && (
-                <StatusBadge
-                  label={t(statusConfig.label)}
-                  variant={statusConfig.variant}
-                  copyable={false}
-                  className='shrink-0 px-0 text-xs font-normal'
-                />
-              )}
+              <StatusBadge
+                label={t(statusConfig.label)}
+                variant={statusConfig.variant}
+                copyable={false}
+                className='shrink-0 px-0 text-xs font-normal'
+              />
             </div>
 
             <div className='flex min-w-0 items-center justify-between gap-2'>
@@ -229,6 +225,8 @@ export function ApiKeysTable() {
     return () => window.clearInterval(intervalId)
   }, [])
 
+  const search = route.useSearch()
+  const statuses = search.status
   const {
     globalFilter,
     onGlobalFilterChange,
@@ -238,7 +236,7 @@ export function ApiKeysTable() {
     onPaginationChange,
     ensurePageInRange,
   } = useTableUrlState({
-    search: route.useSearch(),
+    search,
     navigate: route.useNavigate(),
     pagination: { defaultPage: 1, defaultPageSize: 20 },
     globalFilter: { enabled: true, key: 'filter' },
@@ -257,10 +255,10 @@ export function ApiKeysTable() {
     columnId: '_tokenSearch',
     onColumnFiltersChange,
   })
-  const shouldSearch = Boolean(globalFilter?.trim() || tokenFilter.trim())
+  const shouldSearch = Boolean(
+    globalFilter?.trim() || tokenFilter.trim() || statuses?.length
+  )
 
-  // Fetch data with React Query
-  // eslint-disable-next-line @tanstack/query/exhaustive-deps
   const { data, isLoading, isFetching } = useQuery({
     queryKey: [
       'keys',
@@ -268,6 +266,7 @@ export function ApiKeysTable() {
       pagination.pageSize,
       globalFilter,
       tokenFilter,
+      statuses,
       refreshTrigger,
     ],
     queryFn: async () => {
@@ -275,6 +274,7 @@ export function ApiKeysTable() {
         ? await searchApiKeys({
             keyword: globalFilter,
             token: tokenFilter,
+            statuses,
             p: pagination.pageIndex + 1,
             size: pagination.pageSize,
           })
@@ -299,7 +299,8 @@ export function ApiKeysTable() {
         total: result.data?.total || 0,
       }
     },
-    placeholderData: (previousData) => previousData,
+    // Expiry can change the membership and total of a filtered page.
+    refetchInterval: statuses?.length ? 30_000 : false,
   })
 
   const apiKeys = data?.items || []
@@ -312,10 +313,10 @@ export function ApiKeysTable() {
     columnVisibilityStorageKey: API_KEYS_COLUMN_VISIBILITY_STORAGE_KEY,
     globalFilter,
     pagination,
-    globalFilterFn: () => true,
     onPaginationChange,
     onGlobalFilterChange,
     onColumnFiltersChange,
+    manualFiltering: true,
     manualPagination: true,
     totalCount: data?.total || 0,
     ensurePageInRange,
@@ -375,7 +376,9 @@ export function ApiKeysTable() {
         <ApiKeysMobileList table={table} isLoading={isLoading} now={now} />
       }
       getRowClassName={(row) =>
-        isDisabledApiKeyRow(row.original) ? DISABLED_ROW_DESKTOP : undefined
+        getEffectiveApiKeyStatus(row.original, now) !== API_KEY_STATUS.ENABLED
+          ? DISABLED_ROW_DESKTOP
+          : undefined
       }
       bulkActions={<DataTableBulkActions table={table} />}
     />

@@ -1243,6 +1243,7 @@ export function useChannelsColumns(
           return (
             <StatusBadge
               label={formatResponseTime(responseTime, t)}
+              title={t(config.label)}
               variant={config.variant}
               size='sm'
               copyable={false}

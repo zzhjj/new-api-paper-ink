@@ -18,9 +18,10 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 
-import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
-type AccentTone = 'emerald' | 'amber' | 'blue' | 'violet'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 interface ApiDemoConfig {
   id: string
@@ -33,41 +34,6 @@ interface ApiDemoConfig {
   responseHighlights: string[]
   tokens: number
   latency: number
-  accent: AccentTone
-}
-
-const ACCENT_CLASSES: Record<
-  AccentTone,
-  {
-    activeText: string
-    activeBorder: string
-    badge: string
-  }
-> = {
-  emerald: {
-    activeText: 'text-emerald-600 dark:text-emerald-400',
-    activeBorder: 'border-emerald-500 dark:border-emerald-400',
-    badge:
-      'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400',
-  },
-  amber: {
-    activeText: 'text-amber-600 dark:text-amber-400',
-    activeBorder: 'border-amber-500 dark:border-amber-400',
-    badge:
-      'bg-amber-500/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400',
-  },
-  blue: {
-    activeText: 'text-blue-600 dark:text-blue-400',
-    activeBorder: 'border-blue-500 dark:border-blue-400',
-    badge:
-      'bg-blue-500/10 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400',
-  },
-  violet: {
-    activeText: 'text-violet-600 dark:text-violet-400',
-    activeBorder: 'border-violet-500 dark:border-violet-400',
-    badge:
-      'bg-violet-500/10 text-violet-600 dark:bg-violet-400/10 dark:text-violet-400',
-  },
 }
 
 const API_DEMOS: ApiDemoConfig[] = [
@@ -92,7 +58,6 @@ const API_DEMOS: ApiDemoConfig[] = [
     responseHighlights: ['<text>', '<tokens>'],
     tokens: 27,
     latency: 142,
-    accent: 'emerald',
   },
   {
     id: 'responses',
@@ -110,7 +75,6 @@ const API_DEMOS: ApiDemoConfig[] = [
     responseHighlights: ['<text>', '<tokens>'],
     tokens: 31,
     latency: 168,
-    accent: 'amber',
   },
   {
     id: 'claude',
@@ -134,7 +98,6 @@ const API_DEMOS: ApiDemoConfig[] = [
     responseHighlights: ['<text>', '<in>', '<out>'],
     tokens: 29,
     latency: 156,
-    accent: 'blue',
   },
   {
     id: 'gemini',
@@ -157,7 +120,6 @@ const API_DEMOS: ApiDemoConfig[] = [
     responseHighlights: ['<text>', '<tokens>'],
     tokens: 25,
     latency: 93,
-    accent: 'violet',
   },
 ]
 
@@ -204,45 +166,33 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
   }
 
   const demo = API_DEMOS[activeIndex]
-  const accent = ACCENT_CLASSES[demo.accent]
 
   return (
     <div className={cn('mx-auto w-full max-w-2xl', props.className)}>
-      <div
-        className={cn(
-          'overflow-hidden rounded-2xl border backdrop-blur-sm',
-          'border-border/60 bg-white/95 shadow-[0_20px_50px_-25px_rgba(15,23,42,0.18)]',
-          'dark:border-white/[0.06] dark:bg-[#0b0f17]/95 dark:shadow-[0_20px_60px_-25px_rgba(0,0,0,0.7)]'
-        )}
-      >
-        {/* Tab strip */}
-        <div
-          className={cn(
-            'flex items-center gap-1 border-b px-2 sm:gap-1.5 sm:px-3',
-            'border-border/50 dark:border-white/[0.05]'
-          )}
-        >
+      <div className='bg-card min-w-0 border'>
+        <div className='flex flex-wrap items-center gap-1 border-b px-2'>
           {API_DEMOS.map((item, index) => {
-            const tone = ACCENT_CLASSES[item.accent]
             const isActive = index === activeIndex
             return (
-              <button
+              <Button
+                variant='ghost'
+                aria-pressed={isActive}
                 key={item.id}
                 onClick={() => handleSelect(index)}
                 className={cn(
-                  'relative -mb-px flex items-center gap-1.5 border-b-2 px-2.5 py-2.5 text-[11px] font-medium tracking-wide transition-colors sm:px-3 sm:text-xs',
+                  'my-1 h-8 rounded-sm px-2 text-[11px] font-medium tracking-wide transition-colors sm:px-3 sm:text-xs',
                   isActive
-                    ? `${tone.activeBorder} ${tone.activeText}`
-                    : 'text-foreground/40 hover:text-foreground/70 border-transparent'
+                    ? 'bg-foreground text-background hover:bg-foreground hover:text-background'
+                    : 'text-muted-foreground'
                 )}
               >
                 {item.label}
-              </button>
+              </Button>
             )
           })}
-          <div className='ml-auto flex items-center gap-2 pr-2 sm:pr-3'>
-            <span className='inline-block size-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.45)]' />
-            <span className='text-foreground/40 font-mono text-[10px] tracking-wider uppercase'>
+          <div className='ms-auto flex items-center gap-2 py-1 pe-1'>
+            <span className='inline-block size-1.5 rounded-full bg-success' />
+            <span className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
               200 ok
             </span>
           </div>
@@ -256,16 +206,13 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
           )}
         >
           <span
-            className={cn(
-              'rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider',
-              accent.badge
-            )}
+            className='bg-muted shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-xs font-semibold'
           >
             {demo.method}
           </span>
           <code
             className={cn(
-              'text-foreground/75 truncate font-mono text-[12.5px] transition-opacity duration-200',
+              'text-foreground min-w-0 wrap-anywhere font-mono text-[12.5px] transition-opacity duration-200',
               transitioning ? 'opacity-0' : 'opacity-100'
             )}
           >
@@ -273,8 +220,8 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
           </code>
         </div>
 
-        {/* Body — fixed rows so neither block shifts when switching demos */}
-        <div className='grid h-[400px] grid-rows-[235px_minmax(0,1fr)] font-mono text-[12.5px] leading-[1.55]'>
+        {/* Minimum row sizes keep short examples steady; long or zoomed text may grow. */}
+        <div className='grid grid-rows-[minmax(14rem,auto)_minmax(9rem,auto)] font-mono text-[12.5px] leading-[1.55]'>
           {/* Request */}
           <RequestBlock demo={demo} transitioning={transitioning} />
 
@@ -285,11 +232,11 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
         {/* Footer metrics */}
         <div
           className={cn(
-            'flex items-center justify-between border-t px-5 py-2.5',
+            'flex flex-wrap items-center justify-between gap-2 border-t px-4 py-2.5',
             'border-border/40 bg-muted/30 dark:border-white/[0.05] dark:bg-white/[0.02]'
           )}
         >
-          <div className='text-foreground/40 flex items-center gap-3 text-[10px] tabular-nums'>
+          <div className='text-muted-foreground flex flex-wrap items-center gap-2 text-[10px] tabular-nums'>
             <span className='flex items-center gap-1'>
               <span className='font-mono'>{demo.latency}</span>
               <span className='tracking-wider uppercase'>ms</span>
@@ -307,7 +254,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
               </span>
             </span>
           </div>
-          <span className='text-foreground/30 font-mono text-[10px] tracking-wider uppercase'>
+          <span className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
             stream · sse
           </span>
         </div>
@@ -380,10 +327,11 @@ function ResponseBlock(props: { demo: ApiDemoConfig; transitioning: boolean }) {
   )
 }
 
-function SectionLabel(props: { children: ReactNode }) {
+function SectionLabel(props: { children: 'Request' | 'Response' }) {
+  const { t } = useTranslation()
   return (
-    <span className='text-foreground/30 font-sans text-[10px] font-semibold tracking-[0.18em] uppercase'>
-      {props.children}
+    <span className='text-muted-foreground font-sans text-[10px] font-semibold tracking-[0.18em] uppercase'>
+      {t(props.children)}
     </span>
   )
 }
@@ -415,9 +363,9 @@ function renderResponseLine(line: string, demo: ApiDemoConfig): ReactNode {
     const placeholder = match[0]
     if (placeholder === '<text>') {
       segments.push(
-        <Accent key={`ph-${idx}`} accent={demo.accent}>
+        <strong key={`ph-${idx}`}>
           {`"${truncateResponse(demo)}"`}
-        </Accent>
+        </strong>
       )
     } else if (placeholder === '<tokens>') {
       segments.push(<NumberText key={`ph-${idx}`}>{demo.tokens}</NumberText>)
@@ -489,7 +437,7 @@ function tokenize(input: string): ReactNode {
 
 function CodeLine(props: { children: ReactNode; indent?: number }) {
   return (
-    <div className='break-words whitespace-pre-wrap'>
+    <div className='wrap-anywhere whitespace-pre-wrap'>
       {props.indent ? (
         <span
           aria-hidden
@@ -504,7 +452,7 @@ function CodeLine(props: { children: ReactNode; indent?: number }) {
 
 function Command(props: { children: ReactNode }) {
   return (
-    <span className='font-medium text-emerald-600 dark:text-emerald-400'>
+    <span className='font-semibold'>
       {props.children}
     </span>
   )
@@ -512,37 +460,30 @@ function Command(props: { children: ReactNode }) {
 
 function Flag(props: { children: ReactNode }) {
   return (
-    <span className='text-blue-600 dark:text-blue-400'>{props.children}</span>
+    <span className='text-muted-foreground'>{props.children}</span>
   )
 }
 
 function Key(props: { children: ReactNode }) {
   return (
-    <span className='text-sky-700 dark:text-sky-300'>{props.children}</span>
+    <span className='font-semibold'>{props.children}</span>
   )
 }
 
 function StringText(props: { children: ReactNode }) {
   return (
-    <span className='text-amber-700 dark:text-amber-300'>{props.children}</span>
+    <span className='text-foreground'>{props.children}</span>
   )
 }
 
 function NumberText(props: { children: ReactNode }) {
   return (
-    <span className='font-medium text-violet-600 dark:text-violet-300'>
+    <span className='font-medium text-foreground'>
       {props.children}
     </span>
   )
 }
 
 function Muted(props: { children: ReactNode }) {
-  return <span className='text-foreground/55'>{props.children}</span>
-}
-
-function Accent(props: { children: ReactNode; accent: AccentTone }) {
-  const tone = ACCENT_CLASSES[props.accent]
-  return (
-    <span className={cn('font-medium', tone.activeText)}>{props.children}</span>
-  )
+  return <span className='text-muted-foreground'>{props.children}</span>
 }

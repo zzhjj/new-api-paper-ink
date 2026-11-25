@@ -50,13 +50,14 @@ export function HowItWorks() {
   ]
 
   return (
-    <section className='border-border/40 relative z-10 border-t px-6 py-24 md:py-32'>
+    <section className='border-border/40 relative z-10 border-t px-4 py-12 sm:px-6 md:py-20'>
       <div className='mx-auto max-w-6xl'>
-        <AnimateInView className='mb-16 text-center md:mb-20'>
-          <p className='text-muted-foreground mb-3 text-xs font-medium tracking-widest uppercase'>
+        <AnimateInView className='mb-8 md:mb-10'>
+          <p className='border-foreground text-muted-foreground mb-4 flex items-center gap-3 border-t pt-2 font-mono text-[11px] tracking-wider uppercase'>
+            <span aria-hidden='true'>03 /</span>
             {t('How It Works')}
           </p>
-          <h2 className='text-2xl font-bold tracking-tight md:text-3xl'>
+          <h2 className='text-2xl font-serif font-medium tracking-tight md:text-4xl'>
             {t('Three steps to get started')}
           </h2>
         </AnimateInView>

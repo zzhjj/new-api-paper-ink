@@ -87,6 +87,7 @@ import { useTaskPluginOption } from '../../hooks/use-task-plugin-option'
 import {
   channelsQueryKeys,
   formatResponseTime,
+  getResponseTimeConfig,
   handleTestChannel,
   parseChannelSettings,
 } from '../../lib'
@@ -1248,9 +1249,12 @@ function TestResultCell({
 
   if (result.status === 'success') {
     return typeof result.responseTime === 'number' ? (
-      <span className='text-muted-foreground text-sm'>
-        {formatResponseTime(result.responseTime, t)}
-      </span>
+      <StatusBadge
+        label={formatResponseTime(result.responseTime, t)}
+        variant={getResponseTimeConfig(result.responseTime).variant}
+        title={t(getResponseTimeConfig(result.responseTime).label)}
+        copyable={false}
+      />
     ) : (
       <span className='text-muted-foreground text-sm'>-</span>
     )

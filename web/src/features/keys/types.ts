@@ -78,6 +78,7 @@ export interface GetApiKeysResponse {
 }
 
 export interface SearchApiKeysParams {
+  statuses?: string[]
   keyword?: string
   token?: string
   p?: number

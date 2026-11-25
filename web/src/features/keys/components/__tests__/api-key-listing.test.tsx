@@ -303,12 +303,17 @@ function KeysPage() {
   )
 }
 
-async function renderKeysPage(status = 1, overrides: Partial<ApiKey> = {}) {
+async function renderKeysPage(
+  status = 1,
+  overrides: Partial<ApiKey> = {},
+  initialEntry = '/keys/',
+  total = 1
+) {
   let currentKey = { ...key, status, ...overrides }
   vi.mocked(api.get).mockImplementation(async (url) => {
     if (url.startsWith('/api/token/')) {
       return {
-        data: { success: true, data: { items: [currentKey], total: 1 } },
+        data: { success: true, data: { items: [currentKey], total } },
       }
     }
     return { data: { success: true, data: { default: { ratio: 1 } } } }
@@ -335,7 +340,7 @@ async function renderKeysPage(status = 1, overrides: Partial<ApiKey> = {}) {
   })
   const router = createRouter({
     routeTree: root.addChildren([auth.addChildren([keysRoute])]),
-    history: createMemoryHistory({ initialEntries: ['/keys/'] }),
+    history: createMemoryHistory({ initialEntries: [initialEntry] }),
   })
   await router.load()
   render(
@@ -409,6 +414,40 @@ it.each([
     expect(post).not.toHaveBeenCalled()
   }
 )
+
+it.each([
+  ['desktop', false],
+  ['mobile', true],
+] as const)(
+  'shows effective expiry on %s without changing the stored-status action',
+  async (_layout, mobile) => {
+    const matchMedia = window.matchMedia
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      ...matchMedia(query),
+      matches: mobile && query.includes('max-width'),
+    }))
+    await renderKeysPage(1, { expired_time: 1, remain_quota: 0 })
+    expect(screen.getByText('Expired')).toBeInTheDocument()
+    expect(screen.queryByText('Enabled')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Disable' })).toBeInTheDocument()
+  }
+)
+
+it('requests the first matching page with the existing name and key search', async () => {
+  await renderKeysPage(1, {}, '/keys/?page=2&filter=prod%25&token=sk-demo', 22)
+  const archived = { ...key, id: 2, name: 'production-archive', expired_time: 1 }
+  vi.mocked(api.get).mockResolvedValue({
+    data: { success: true, data: { items: [archived], total: 1 } },
+  })
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('button', { name: 'Status' }))
+  await user.click(await screen.findByRole('option', { name: 'Expired' }))
+  await screen.findByText(archived.name)
+  expect(api.get).toHaveBeenCalledWith(
+    '/api/token/search?keyword=prod%25&token=sk-demo&status=3&p=1&size=20'
+  )
+  expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled()
+})
 
 it('keeps expired status when the server refuses reactivation', async () => {
   const { put, post } = await renderKeysPage(3)

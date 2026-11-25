@@ -30,7 +30,11 @@ import { getCurrencyDisplay } from '@/lib/currency'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
-import { API_KEY_STATUSES } from '../constants'
+import {
+  getApiKeyStatusBadge,
+  getEffectiveApiKeyStatus,
+  isApiKeyExpired,
+} from '../constants'
 import type { ApiKey } from '../types'
 import { ApiKeyGroupCell } from './api-key-group-cell'
 import { ApiKeyQuotaCell } from './api-key-quota-cell'
@@ -116,9 +120,9 @@ export function useApiKeysColumns(now: number): ColumnDef<ApiKey>[] {
         accessorKey: 'status',
         header: t('Status'),
         cell: ({ row }) => {
-          const statusConfig =
-            API_KEY_STATUSES[row.getValue('status') as number]
-          if (!statusConfig) return null
+          const statusConfig = getApiKeyStatusBadge(
+            getEffectiveApiKeyStatus(row.original, now)
+          )
           return (
             <StatusBadge
               label={t(statusConfig.label)}
@@ -128,7 +132,6 @@ export function useApiKeysColumns(now: number): ColumnDef<ApiKey>[] {
             />
           )
         },
-        filterFn: (row, id, value) => value.includes(String(row.getValue(id))),
         size: 120,
         meta: { mobileBadge: true },
       },
@@ -216,7 +219,7 @@ export function useApiKeysColumns(now: number): ColumnDef<ApiKey>[] {
               locale={locale}
               justNowLabel={justNowLabel}
               className={
-                expiredTime * 1000 <= now
+                isApiKeyExpired(expiredTime, now)
                   ? 'text-destructive'
                   : 'text-muted-foreground'
               }
