@@ -27,7 +27,9 @@ import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { CTA, Features, Hero, HowItWorks, Stats } from './components'
+import { FieldNotes } from './components/sections/field-notes'
 import { useHomePageContent } from './hooks'
+import './folio.css'
 
 export function Home() {
   const { i18n, t } = useTranslation()
@@ -122,9 +124,10 @@ export function Home() {
 
   return (
     <PublicLayout showMainContainer={false}>
-      <main>
+      <main className='ink-folio'>
         <Hero isAuthenticated={isAuthenticated} />
         <Stats />
+        <FieldNotes />
         <Features />
         <HowItWorks />
         <CTA isAuthenticated={isAuthenticated} />

@@ -81,7 +81,7 @@ export function SectionPageLayout(props: SectionPageLayoutProps) {
   return (
     <PageFooterProvider container={footerContainer}>
       <Main>
-        <div className='border-border mx-3 mb-2 shrink-0 border-b pt-3 pb-2 sm:mx-4 sm:mb-3 sm:pt-4 sm:pb-3'>
+        <header className='console-folio border-border relative mx-3 mb-2 shrink-0 border-b pt-3 pb-2 sm:mx-4 sm:mb-3 sm:pt-4 sm:pb-3'>
           {breadcrumb != null && (
             <div className='mb-2 sm:mb-3'>{breadcrumb}</div>
           )}
@@ -103,7 +103,7 @@ export function SectionPageLayout(props: SectionPageLayoutProps) {
               </div>
             )}
           </div>
-        </div>
+        </header>
 
         <div
           className={

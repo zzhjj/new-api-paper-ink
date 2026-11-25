@@ -1,0 +1,97 @@
+/* Default-home palette. Custom HTML, Markdown, the header and the console do not inherit it. */
+.ink-folio {
+  --background: #f6f1e6;
+  --card: #faf6ed;
+  --foreground: #292e27;
+  --muted: #e8e2d3;
+  --muted-foreground: #635f53;
+  --border: #c9c2b0;
+  --input: var(--border);
+  --cinnabar: #a64230;
+  --primary: var(--cinnabar);
+  --primary-foreground: #fff9ee;
+  --ring: var(--cinnabar);
+  --folio-serif: 'Lora Variable', Georgia, 'Songti SC', STSong, 'Noto Serif CJK SC', 'Noto Serif SC', SimSun, serif;
+  --folio-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --folio-gutter: clamp(1.125rem, 4vw, 3rem);
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23806d52' opacity='.045' filter='url(%23g)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
+}
+.dark .ink-folio {
+  --background: #252823;
+  --card: #2b2e27;
+  --foreground: #f2ecdc;
+  --muted: #393d33;
+  --muted-foreground: #c1bbac;
+  --border: #54574b;
+  --cinnabar: #ef9a7f;
+  --primary-foreground: #261d17;
+}
+.folio-width { width: min(72rem, calc(100% - 2 * var(--folio-gutter))); margin-inline: auto; }
+.folio-cover { padding-top: clamp(5.25rem, 8vw, 7rem); }
+.folio-masthead, .folio-plate figcaption, .folio-issue { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.folio-masthead { border-block: 1px solid var(--foreground); border-bottom: 3px double var(--foreground); padding-block: .65rem; }
+.folio-seal { background: var(--cinnabar); color: var(--primary-foreground); writing-mode: vertical-rl; font: 600 .84rem/1 var(--folio-serif); letter-spacing: .12em; padding: .24rem .18rem .14rem; }
+.folio-imprint { font: 600 1.45rem/1 var(--folio-serif); letter-spacing: .14em; }
+.folio-mast-en, .folio-art-title { font-family: var(--folio-serif); color: var(--muted-foreground); }
+.folio-mast-en { font-size: .9rem; border-inline-start: 1px solid var(--border); padding-inline-start: .85rem; }
+.folio-issue { flex-wrap: wrap; justify-content: flex-end; font: .69rem/1.5 var(--folio-mono); letter-spacing: .07em; }
+.folio-issue b { color: var(--cinnabar); font-weight: 600; }
+.folio-issue b span, .folio-catalog span { margin-inline: .2em; }
+.folio-spread { display: grid; grid-template-areas: 'head' 'plate' 'lead'; gap: 1.25rem; padding-block: clamp(1.5rem, 3.5vw, 3.25rem); }
+.folio-head { grid-area: head; min-width: 0; align-self: end; }
+.folio-kicker, .folio-catalog, .folio-stat-index { font: 500 .68rem/1.45 var(--folio-mono); letter-spacing: .09em; text-transform: uppercase; }
+.folio-kicker { display: flex; align-items: baseline; gap: .7rem; color: var(--muted-foreground); }
+.folio-kicker span { color: var(--cinnabar); font-weight: 650; }
+.folio-kicker span::after { content: ''; display: inline-block; width: 1.7rem; height: 1px; margin-inline-start: .65rem; vertical-align: middle; background: currentColor; }
+.folio-title, .folio-section-title { font-family: var(--folio-serif); font-weight: 500; letter-spacing: -.055em; line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance; }
+.folio-title { margin-top: 1rem; font-size: clamp(2.4rem, 5vw, 4.1rem); }
+.folio-title em { display: block; padding-inline-start: .55em; color: var(--cinnabar); font-weight: 400; }
+.folio-plate { min-width: 0; grid-area: plate; align-self: center; }
+.folio-mat { border: 1px solid var(--border); padding: clamp(.25rem, .65vw, .55rem); background: var(--card); }
+.folio-mat img { display: block; width: 100%; height: auto; }
+.folio-plate figcaption { padding-block: .5rem; border-bottom: 1px solid var(--border); gap: .5rem; }
+.folio-catalog { color: var(--cinnabar); }
+.folio-art-title { font-size: .76rem; }
+.folio-art-title i { margin-inline-start: .4em; }
+.folio-lead { grid-area: lead; min-width: 0; align-self: start; }
+.folio-lead p, .folio-apps p { color: var(--muted-foreground); font-size: .96rem; line-height: 1.75; max-width: 53ch; }
+.folio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: 1.4rem; }
+.folio-actions [data-slot='button'] { min-height: 2.75rem; height: auto; padding: .6rem .95rem; border-radius: .15rem; white-space: normal; }
+.folio-actions .folio-primary { gap: .8rem; }
+.ink-folio :is(a, button):focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 3px; }
+
+/* The facts are a single ruled ledger, not four dashboard cards. */
+.folio-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: .55rem; border-block: 1px solid var(--foreground); }
+.folio-stats > div { min-width: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .7rem clamp(.7rem, 2.6vw, 2.4rem); }
+.folio-stats > div:nth-child(even) { border-inline-start: 1px solid var(--border); }
+.folio-stats dt { color: var(--muted-foreground); font-size: .78rem; line-height: 1.5; }
+.folio-stats dd { display: flex; align-items: baseline; gap: .55rem; margin-bottom: .4rem; font: 400 clamp(2.2rem, 3.6vw, 3.35rem)/1 var(--folio-serif); letter-spacing: -.065em; }
+.folio-stat-index { color: var(--cinnabar); align-self: flex-start; margin-top: .2em; font-size: .62rem; }
+.folio-notes { display: grid; gap: 1.75rem; padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+.folio-section-title { font-size: clamp(2.25rem, 3.5vw, 3.25rem); margin-block: .85rem 1.5rem; }
+.folio-apps { max-width: 25rem; }
+.folio-apps h3 { font: 600 .9rem var(--folio-serif); }
+.folio-apps p { font-size: .85rem; margin: .45rem 0 1rem; }
+.folio-apps a, .folio-more { display: flex; align-items: center; gap: .65rem; padding-block: .75rem; border-top: 1px solid var(--border); font-size: .88rem; }
+.folio-apps a > svg:last-child { margin-inline-start: auto; width: .9rem; color: var(--cinnabar); }
+.folio-apps a:hover { color: var(--cinnabar); text-decoration: underline; text-underline-offset: .22em; }
+.folio-monogram { display: grid; place-items: center; width: 21px; height: 21px; background: var(--foreground); color: var(--background); font: 600 .65rem var(--folio-mono); }
+.folio-more { color: var(--muted-foreground); }
+.folio-terminal { min-width: 0; max-width: none; border-top: 2px solid var(--foreground); }
+.folio-terminal [aria-pressed='true'] { background: var(--cinnabar); color: var(--primary-foreground); }
+
+@media (max-width: 39.99rem) {
+  .folio-mast-en { display: none; }
+  .folio-issue { flex-direction: column; align-items: flex-end; gap: .1rem; }
+  .folio-stats > div:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media (min-width: 40rem) {
+  .folio-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .folio-stats > div + div { border-inline-start: 1px solid var(--border); }
+}
+@media (min-width: 52rem) {
+  .folio-spread { grid-template-areas: 'head plate' 'lead plate'; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); column-gap: clamp(2rem, 4vw, 4rem); }
+  .folio-notes { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); }
+}

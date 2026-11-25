@@ -79,6 +79,12 @@ New API 是面向应用、Agent 和团队的自托管 AI 网关。将不同厂�
 
 ## 项目截图
 
+**纸墨 · 山水刊** — [手机开卷](assets/screenshots/folio-mobile.jpg) · [版本说明](PAPER-INK.md)
+
+[![纸墨 · 山水刊 / The Shanshui Journal](assets/screenshots/folio-cover.jpg)](assets/screenshots/folio-cover.jpg)
+
+### 上游界面参考
+
 以下账号、渠道、插件安装状态、用量、价格和费用均为模拟数据，插件市场展示官方目录。点击图片可查看原图。
 
 | 数据看板 | 插件市场 |

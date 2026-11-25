@@ -1,0 +1,100 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Keep the binding with its contents: on mobile the sidebar is portalled
+   into a sheet, not a descendant of the desktop console wrapper. */
+.console-spine,
+.console-folio {
+  --binding-ink: var(--console-seal, light-dark(#9b4333, #efa18b));
+}
+
+.console-spine {
+  --binding-direction: to right;
+  background-color: var(--sidebar);
+  background-image: linear-gradient(
+    var(--binding-direction),
+    var(--sidebar-border) 0 1px,
+    transparent 1px 3px,
+    var(--sidebar-border) 3px 4px,
+    transparent 4px
+  );
+}
+
+.console-spine:dir(rtl) {
+  --binding-direction: to left;
+}
+
+.console-spine .console-chapter {
+  color: var(--muted-foreground);
+  border-inline-end: 1px solid var(--sidebar-border);
+  padding-inline-end: 0.5rem;
+}
+
+/* A short, solid register mark, not a wash of red across every menu row. */
+.console-spine
+  :is(
+    [data-sidebar='menu-button'],
+    [data-sidebar='menu-sub-button']
+  )[data-active] {
+  position: relative;
+  color: var(--sidebar-foreground);
+  background-color: color-mix(in oklab, var(--binding-ink) 9%, var(--sidebar));
+  font-weight: 600;
+}
+
+.console-spine [data-active][data-sidebar]::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 20%;
+  border-inline-start: 3px solid var(--binding-ink);
+  pointer-events: none;
+}
+
+/* Continue the register mark at the head of the page without spending
+   an extra row above filters, grids, or long translated titles. */
+.console-folio::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -1px;
+  inline-size: 2rem;
+  border-block-end: 3px double var(--binding-ink);
+  pointer-events: none;
+}
+
+[data-mobile='true']
+  .console-spine
+  :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
+  min-block-size: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='sidebar']:has(.console-spine),
+  [data-slot='sidebar']:has(.console-spine)
+    :is(
+      [data-slot='sidebar-container'],
+      [data-slot='sidebar-gap'],
+      [data-sidebar='group-label'],
+      [data-sidebar='menu-button'],
+      [data-sidebar='menu-sub-button'],
+      svg
+    ) {
+    transition: none;
+  }
+}

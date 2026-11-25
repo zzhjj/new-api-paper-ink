@@ -105,24 +105,16 @@ export function Stats(_props: StatsProps) {
   ]
 
   return (
-    <div className='border-border bg-card border-y px-4 sm:px-6'>
-      <div className='mx-auto max-w-6xl border-x'>
-        <div className='bg-border grid grid-cols-2 gap-px md:grid-cols-4'>
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className='bg-card flex min-w-0 flex-col px-4 py-5 sm:p-6'
-            >
-              <span className='font-serif text-3xl leading-none tracking-tight md:text-4xl'>
-                <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
-              </span>
-              <span className='text-muted-foreground mt-2 text-xs'>
-                {s.label}
-              </span>
-            </div>
-          ))}
+    <dl className='folio-stats folio-width'>
+      {stats.map((s, index) => (
+        <div key={s.label}>
+          <dt>{s.label}</dt>
+          <dd>
+            <span className='folio-stat-index' aria-hidden='true'>0{index + 1}</span>
+            <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
+          </dd>
         </div>
-      </div>
-    </div>
+      ))}
+    </dl>
   )
 }

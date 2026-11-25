@@ -79,6 +79,12 @@ Use it to share authorized model access across a team, switch providers without 
 
 ## Screenshots
 
+**Paper & Ink · The Shanshui Journal** — [mobile cover](assets/screenshots/folio-mobile.jpg) · [edition notes](PAPER-INK.md)
+
+[![纸墨 · 山水刊 / The Shanshui Journal](assets/screenshots/folio-cover.jpg)](assets/screenshots/folio-cover.jpg)
+
+### Upstream reference
+
 Accounts, channels, plugin installation states, usage, prices, and costs shown below are simulated data. The marketplace displays the official plugin catalog. Click an image to view it at full size.
 
 | Usage dashboard | Plugin marketplace |

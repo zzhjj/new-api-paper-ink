@@ -60,13 +60,23 @@ import { ChatPresetsItem } from './chat-presets-item'
  * Sidebar navigation group component
  * Renders a group of navigation items, supporting regular links and collapsible submenus
  */
-export function NavGroup({ title, items }: NavGroupProps) {
+export function NavGroup({
+  title,
+  items,
+  chapter,
+}: NavGroupProps & { chapter: number }) {
   const { state, isMobile } = useSidebar()
   const href = useLocation({ select: (location) => location.href })
 
   return (
-    <SidebarGroup className='px-2 py-1'>
-      <SidebarGroupLabel className='text-muted-foreground gap-2 px-2 font-mono text-[10px] font-medium tracking-wider uppercase after:h-px after:flex-1 after:bg-sidebar-border'>
+    <SidebarGroup className='px-2 py-1 group-data-[collapsible=icon]:px-1.5'>
+      <SidebarGroupLabel className='text-muted-foreground after:bg-sidebar-border gap-2 px-2 text-xs font-medium tracking-wide after:h-px after:flex-1'>
+        <span
+          aria-hidden='true'
+          className='console-chapter font-mono text-[0.6875rem] tabular-nums'
+        >
+          {String(chapter).padStart(2, '0')}
+        </span>
         {title}
       </SidebarGroupLabel>
       <SidebarMenu>
