@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { Link, useLocation } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
 import { type ReactNode, useState, useEffect } from 'react'
 
 import { Badge } from '@/components/ui/badge'
@@ -63,20 +64,14 @@ import { ChatPresetsItem } from './chat-presets-item'
 export function NavGroup({
   title,
   items,
-  chapter,
-}: NavGroupProps & { chapter: number }) {
+  chapter: _chapter,
+}: NavGroupProps & { chapter?: number }) {
   const { state, isMobile } = useSidebar()
   const href = useLocation({ select: (location) => location.href })
 
   return (
     <SidebarGroup className='px-2 py-1 group-data-[collapsible=icon]:px-1.5'>
-      <SidebarGroupLabel className='text-muted-foreground after:bg-sidebar-border gap-2 px-2 text-xs font-medium tracking-wide after:h-px after:flex-1'>
-        <span
-          aria-hidden='true'
-          className='console-chapter font-mono text-[0.6875rem] tabular-nums'
-        >
-          {String(chapter).padStart(2, '0')}
-        </span>
+      <SidebarGroupLabel className='text-muted-foreground/75 px-2.5 text-[11px] font-semibold tracking-wider uppercase'>
         {title}
       </SidebarGroupLabel>
       <SidebarMenu>
@@ -132,11 +127,26 @@ function NavBadge({ children }: { children: ReactNode }) {
  */
 function SidebarMenuLink({ item, href }: { item: NavLink; href: string }) {
   const { isMobile, setOpenMobile } = useSidebar()
+  const shouldReduceMotion = useReducedMotion()
+  const isActive = checkIsActive(href, item)
   return (
-    <SidebarMenuItem>
+    <SidebarMenuItem className='relative'>
+      {isActive && (
+        <motion.span
+          layoutId='console-sidebar-active-pill'
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { type: 'spring', stiffness: 420, damping: 34 }
+          }
+          aria-hidden='true'
+          className='pointer-events-none absolute inset-0 rounded-xl bg-card/85 shadow-[var(--glass-highlight),0_4px_14px_-6px_rgba(9,9,11,0.12)] ring-1 ring-border/80'
+        />
+      )}
       <SidebarMenuButton
-        isActive={checkIsActive(href, item)}
+        isActive={isActive}
         tooltip={item.title}
+        className='relative z-10'
         render={
           <Link
             to={item.url}

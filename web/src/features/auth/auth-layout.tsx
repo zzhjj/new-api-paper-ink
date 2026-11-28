@@ -31,30 +31,52 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   const { systemName, logo, loading } = useSystemConfig()
 
   return (
-    <div className='relative grid h-svh max-w-none'>
+    <div className='bg-background relative grid min-h-svh max-w-none overflow-hidden'>
+      {/* Subtle architectural dot grid + glacier ambient glow */}
+      <div
+        aria-hidden='true'
+        className='pointer-events-none absolute inset-0 opacity-50 dark:opacity-25'
+        style={{
+          backgroundImage:
+            'radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div
+        aria-hidden='true'
+        className='pointer-events-none absolute -top-40 left-1/2 h-[28rem] w-[48rem] -translate-x-1/2 rounded-full blur-3xl'
+        style={{
+          background:
+            'radial-gradient(circle, color-mix(in oklch, var(--foreground) 7%, transparent) 0%, transparent 70%)',
+        }}
+      />
+
       <Link
         to='/'
-        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
+        className='border-border/70 bg-card/80 hover:bg-card absolute top-4 left-4 z-10 flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 shadow-xs backdrop-blur-md transition-all sm:top-7 sm:left-7'
       >
-        <div className='relative h-8 w-8'>
+        <div className='relative h-6 w-6'>
           {loading ? (
             <Skeleton className='absolute inset-0 rounded-full' />
           ) : (
             <img
               src={logo}
               alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
+              className='h-6 w-6 rounded-md object-cover'
             />
           )}
         </div>
         {loading ? (
-          <Skeleton className='h-6 w-24' />
+          <Skeleton className='h-5 w-20' />
         ) : (
-          <h1 className='text-xl font-medium'>{systemName}</h1>
+          <span className='text-sm font-semibold tracking-tight'>
+            {systemName}
+          </span>
         )}
       </Link>
-      <div className='container flex items-center pt-16 sm:pt-0'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
+
+      <div className='relative z-10 container flex items-center pt-20 sm:pt-0'>
+        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[460px] sm:p-8'>
           {children}
         </div>
       </div>

@@ -16,77 +16,80 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-/* Keep the binding with its contents: on mobile the sidebar is portalled
-   into a sheet, not a descendant of the desktop console wrapper. */
-.console-spine,
-.console-folio {
-  --binding-ink: var(--console-seal, light-dark(#9b4333, #efa18b));
-}
-
-.console-spine {
-  --binding-direction: to right;
+/* Monochrome iOS 27 Liquid Glass console sidebar & page header styling. */
+.console-nav-surface {
   background-color: var(--sidebar);
-  background-image: linear-gradient(
-    var(--binding-direction),
-    var(--sidebar-border) 0 1px,
-    transparent 1px 3px,
-    var(--sidebar-border) 3px 4px,
-    transparent 4px
-  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
 }
 
-.console-spine:dir(rtl) {
-  --binding-direction: to left;
+.console-nav-surface
+  :is(
+    [data-sidebar='menu-button'],
+    [data-sidebar='menu-sub-button']
+  ) {
+  border-radius: 0.75rem;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 160ms ease;
 }
 
-.console-spine .console-chapter {
-  color: var(--muted-foreground);
-  border-inline-end: 1px solid var(--sidebar-border);
-  padding-inline-end: 0.5rem;
-}
-
-/* A short, solid register mark, not a wash of red across every menu row. */
-.console-spine
+.console-nav-surface
   :is(
     [data-sidebar='menu-button'],
     [data-sidebar='menu-sub-button']
   )[data-active] {
   position: relative;
-  color: var(--sidebar-foreground);
-  background-color: color-mix(in oklab, var(--binding-ink) 9%, var(--sidebar));
+  color: var(--foreground);
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   font-weight: 600;
+  box-shadow:
+    var(--glass-highlight),
+    0 4px 14px -6px rgb(9 9 11 / 0.12),
+    inset 0 0 0 1px var(--glass-stroke);
 }
 
-.console-spine [data-active][data-sidebar]::before {
+.dark
+  .console-nav-surface
+  :is(
+    [data-sidebar='menu-button'],
+    [data-sidebar='menu-sub-button']
+  )[data-active] {
+  background-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 18px -8px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.console-nav-surface [data-active][data-sidebar]::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  inset-block: 20%;
-  border-inline-start: 3px solid var(--binding-ink);
+  inset-inline-start: 0.25rem;
+  inset-block: 28%;
+  inline-size: 2.5px;
+  border-radius: 9999px;
+  background-color: var(--foreground);
   pointer-events: none;
 }
 
-/* Continue the register mark at the head of the page without spending
-   an extra row above filters, grids, or long translated titles. */
-.console-folio::after {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: -1px;
-  inline-size: 2rem;
-  border-block-end: 3px double var(--binding-ink);
-  pointer-events: none;
+.console-page-header {
+  position: relative;
 }
 
 [data-mobile='true']
-  .console-spine
+  .console-nav-surface
   :is([data-sidebar='menu-button'], [data-sidebar='menu-sub-button']) {
   min-block-size: 2.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-slot='sidebar']:has(.console-spine),
-  [data-slot='sidebar']:has(.console-spine)
+  [data-slot='sidebar']:has(.console-nav-surface),
+  [data-slot='sidebar']:has(.console-nav-surface)
     :is(
       [data-slot='sidebar-container'],
       [data-slot='sidebar-gap'],

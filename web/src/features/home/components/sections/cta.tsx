@@ -36,38 +36,65 @@ export function CTA(props: CTAProps) {
   }
 
   return (
-    <section className='bg-card border-y px-4 py-12 sm:px-6 md:py-16'>
-      <AnimateInView
-        className='mx-auto grid max-w-6xl gap-x-12 gap-y-4 lg:grid-cols-2'
-        animation='scale-in'
-      >
-        <div className='text-muted-foreground border-foreground border-t pt-2 font-mono text-[11px] lg:col-span-2' aria-hidden='true'>04 / 04</div>
-        <h2 className='font-serif text-3xl leading-tight font-medium tracking-tight md:text-4xl lg:row-span-2'>
-          {t('Ready to simplify')}
-          <br />
-          <span className='italic'>
-            {t('your AI integration?')}
-          </span>
-        </h2>
-        <p className='text-muted-foreground max-w-md text-sm leading-relaxed md:text-base'>
-          {t(
-            'Deploy your own gateway and start routing requests through your configured upstream services.'
-          )}
-        </p>
-        <div className='flex flex-wrap items-center gap-3'>
-          <Button className='group rounded-lg' render={<Link to='/sign-up' />}>
-            {t('Get Started')}
-            <ArrowRight className='ml-1 size-3.5 transition-transform duration-200 group-hover:translate-x-0.5' />
-          </Button>
-          <Button
-            variant='outline'
-            className='border-border/50 hover:border-border hover:bg-muted/50 rounded-lg'
-            render={<Link to='/pricing' />}
-          >
-            {t('View Pricing')}
-          </Button>
-        </div>
-      </AnimateInView>
+    <section className='relative z-10 px-4 py-14 sm:px-6 md:py-20'>
+      <div className='prism-width'>
+        <AnimateInView
+          className='border-border bg-card relative overflow-hidden rounded-3xl border px-7 py-12 shadow-sm sm:px-12 md:py-16'
+          animation='scale-in'
+        >
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl'
+            style={{
+              background:
+                'radial-gradient(circle, color-mix(in oklch, var(--foreground) 7%, transparent) 0%, transparent 70%)',
+            }}
+          />
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full blur-3xl'
+            style={{
+              background:
+                'radial-gradient(circle, color-mix(in oklch, var(--foreground) 5%, transparent) 0%, transparent 70%)',
+            }}
+          />
+
+          <div className='relative grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]'>
+            <div>
+              <h2 className='text-3xl leading-tight font-bold tracking-tight md:text-4xl'>
+                {t('Ready to simplify')}{' '}
+                <span className='text-muted-foreground'>
+                  {t('your AI integration?')}
+                </span>
+              </h2>
+              <p className='text-muted-foreground mt-3.5 max-w-lg text-sm leading-relaxed md:text-base'>
+                {t(
+                  'Deploy your own gateway and start routing requests through your configured upstream services.'
+                )}
+              </p>
+            </div>
+
+            <div className='flex flex-wrap items-center gap-3 lg:justify-end'>
+              <Button
+                size='lg'
+                className='group h-11 rounded-xl px-5 font-medium shadow-sm'
+                render={<Link to='/sign-up' />}
+              >
+                {t('Get Started')}
+                <ArrowRight className='ml-1 size-4 transition-transform duration-200 group-hover:translate-x-0.5' />
+              </Button>
+              <Button
+                size='lg'
+                variant='outline'
+                className='h-11 rounded-xl px-5 font-medium'
+                render={<Link to='/pricing' />}
+              >
+                {t('View Pricing')}
+              </Button>
+            </div>
+          </div>
+        </AnimateInView>
+      </div>
     </section>
   )
 }

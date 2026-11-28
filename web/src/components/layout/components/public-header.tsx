@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -75,6 +76,7 @@ export function PublicHeader(props: PublicHeaderProps) {
   } = props
 
   const { t } = useTranslation()
+  const shouldReduceMotion = useReducedMotion()
   const navigate = useNavigate()
   const menuId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -204,9 +206,9 @@ export function PublicHeader(props: PublicHeaderProps) {
 
   return (
     <>
-      <header className='bg-background fixed inset-x-0 top-0 z-50 border-b'>
-        <div className='mx-auto max-w-6xl px-4 sm:px-6 xl:px-0'>
-          <nav className='flex h-14 items-center justify-between gap-2'>
+      <header className='pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6'>
+        <div className='pointer-events-auto mx-auto max-w-6xl rounded-full border border-border/80 bg-card/70 px-4 shadow-[var(--glass-highlight),var(--glass-shadow)] backdrop-blur-2xl backdrop-saturate-180 transition-all sm:px-5'>
+          <nav className='flex h-13 items-center justify-between gap-2'>
             {/* Logo */}
             <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1 lg:min-w-36'>
               <Link
@@ -263,13 +265,24 @@ export function PublicHeader(props: PublicHeaderProps) {
                     disabled={link.disabled}
                     onClick={(event) => handleNavLinkClick(event, link)}
                     className={cn(
-                      'min-w-0 truncate rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200',
+                      'relative min-w-0 truncate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200',
                       isActive
-                        ? 'text-foreground underline decoration-2 underline-offset-8'
+                        ? 'text-foreground font-semibold'
                         : 'text-muted-foreground hover:text-foreground',
                       link.disabled && 'pointer-events-none opacity-50'
                     )}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId='public-header-active-pill'
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 420, damping: 32 }
+                        }
+                        className='bg-card/90 border-border/70 absolute inset-0 -z-10 rounded-full border shadow-xs'
+                      />
+                    )}
                     {t(link.title)}
                   </Link>
                 )

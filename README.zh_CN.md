@@ -1,3 +1,23 @@
+# Gemini Prism · 基于 New API 的非官方 UI 定制版
+
+> [!IMPORTANT]
+> 本仓库是 **[New API](https://github.com/QuantumNous/new-api) 的非官方 UI 定制衍生版**，不是从零原创的 AI 网关。核心网关、后端及绝大多数前端代码来自 **QuantumNous 与 New API contributors**；本 fork 仅对已有项目做定制，不代表 New API 官方发布，也未经 New API 或 Google/Gemini 官方认可或背书。
+>
+> 已核对上游基线：[`v1.0.0-rc.51`](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.51)，提交 [`c9c6da2786b6a0912215127e78e28fbc6650c85f`](https://github.com/QuantumNous/new-api/commit/c9c6da2786b6a0912215127e78e28fbc6650c85f)。**当前界面为 Gemini Prism，已取代此前的「纸墨 · 山水刊」风格。**
+
+## 定制范围、归属与许可
+
+- 本次同步已部署的 Prism 前端及其修复，**相对本 fork 上一提交没有修改后端**。但整个 fork 并非只有前端改动：此前还增加了密钥搜索 `status` 筛选的后端扩展、生图台与响应时延提示，详见[安装、兼容与验证说明](PAPER-INK.md)。
+- 原有 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[第三方许可](THIRD-PARTY-LICENSES.md) 与源码版权声明完整保留，不另设或替换许可。使用和分发须遵守 AGPLv3，包括修改版本通过网络提供服务时的对应源码提供义务。
+- 按 NOTICE 中 AGPLv3 Section 7 附加条款，显著 UI 位置须保留原文 **“Frontend design and development by New API contributors.”** 及可见的[原项目链接](https://github.com/QuantumNous/new-api)。本次在公共页脚源码中补齐明确署名；**这项署名补充尚未部署，本次源码同步没有更新线上服务**。
+- 获取 Prism 应从本仓库源码构建。下文保留的上游镜像、发布徽章、合作伙伴与截图均属于上游资料，不代表本 fork 的发布、合作或官方认可；旧山水预览不代表当前 Prism 界面。
+
+---
+
+## 保留的上游 README（参考资料）
+
+以下原始说明与致谢保留用于介绍上游项目。本 fork 的安装方式和验证边界以 [PAPER-INK.md](PAPER-INK.md) 为准。
+
 <div align="center">
 
 ![new-api](/web/public/logo.png)
@@ -79,11 +99,13 @@ New API 是面向应用、Agent 和团队的自托管 AI 网关。将不同厂�
 
 ## 项目截图
 
-**纸墨 · 山水刊** — [手机开卷](assets/screenshots/folio-mobile.jpg) · [版本说明](PAPER-INK.md)
+### 历史预览：纸墨 · 山水刊（已被替代）
+
+**以下并非当前 Prism 界面。** [历史手机开卷](assets/screenshots/folio-mobile.jpg) · [当前版本说明](PAPER-INK.md)
 
 [![纸墨 · 山水刊 / The Shanshui Journal](assets/screenshots/folio-cover.jpg)](assets/screenshots/folio-cover.jpg)
 
-### 上游界面参考
+### 上游历史界面参考（非当前 Prism 界面）
 
 以下账号、渠道、插件安装状态、用量、价格和费用均为模拟数据，插件市场展示官方目录。点击图片可查看原图。
 

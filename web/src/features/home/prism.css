@@ -1,0 +1,292 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+/* Classic Monochrome + iOS 27 Liquid Glass home experience */
+.prism-home {
+  --prism-gutter: clamp(1.125rem, 4vw, 2.5rem);
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Monochrome light-field backdrop so frosted glass refracts real silver/graphite depth */
+.prism-home::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(46% 38% at 16% 12%, rgba(255, 255, 255, 0.95), transparent 72%),
+    radial-gradient(42% 36% at 84% 18%, rgba(161, 161, 170, 0.24), transparent 72%),
+    radial-gradient(38% 34% at 52% 46%, rgba(113, 113, 122, 0.14), transparent 74%),
+    radial-gradient(rgba(9, 9, 11, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+.dark .prism-home::before {
+  background-image:
+    radial-gradient(46% 38% at 18% 12%, rgba(255, 255, 255, 0.13), transparent 72%),
+    radial-gradient(42% 36% at 82% 20%, rgba(161, 161, 170, 0.12), transparent 72%),
+    radial-gradient(38% 34% at 50% 48%, rgba(255, 255, 255, 0.06), transparent 74%),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+}
+
+.prism-width {
+  width: min(72rem, calc(100% - 2 * var(--prism-gutter)));
+  margin-inline: auto;
+}
+
+.prism-hero {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(5.75rem, 9vw, 7.75rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.prism-hero-grid {
+  display: grid;
+  grid-template-areas:
+    'head'
+    'visual'
+    'lead';
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.prism-hero-head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.prism-hero-visual {
+  grid-area: visual;
+  min-width: 0;
+}
+
+.prism-hero-lead {
+  grid-area: lead;
+  min-width: 0;
+}
+
+.prism-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.88rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--foreground);
+  box-shadow: var(--glass-highlight), 0 4px 14px -6px rgba(9, 9, 11, 0.1);
+}
+
+.prism-badge-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: var(--foreground);
+}
+
+.prism-title {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 5vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.prism-title-accent {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.prism-visual-frame {
+  position: relative;
+  border-radius: 1.65rem;
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  padding: 0.6rem;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.prism-visual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.15rem;
+}
+
+.prism-visual-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+}
+
+.prism-stats-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.prism-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.prism-stat-card:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-strong);
+}
+
+.prism-notes-grid {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+  align-items: start;
+}
+
+.prism-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--glass-highlight);
+}
+
+.prism-app-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 1.05rem;
+  border: 1px solid var(--glass-stroke);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  box-shadow: var(--glass-highlight), 0 6px 20px -10px rgba(9, 9, 11, 0.1);
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.prism-app-card:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-1px);
+}
+
+.prism-home :is(a, button):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@media (min-width: 48rem) {
+  .prism-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .prism-hero-grid {
+    grid-template-areas:
+      'head visual'
+      'lead visual';
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.08fr);
+    column-gap: clamp(2rem, 4vw, 3.75rem);
+    row-gap: 1.25rem;
+  }
+
+  .prism-hero-head {
+    align-self: end;
+  }
+
+  .prism-hero-lead {
+    align-self: start;
+  }
+
+  .prism-notes-grid {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+/* Choreographed entrance animations */
+@media (prefers-reduced-motion: no-preference) {
+  .prism-home::before {
+    animation: liquid-field-drift 20s ease-in-out infinite alternate;
+  }
+  .prism-hero-head {
+    animation: glass-enter-up 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .prism-hero-lead {
+    animation: glass-enter-up 680ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+  }
+  .prism-hero-visual {
+    animation: glass-enter-up 760ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  }
+  .prism-stat-card:nth-child(1) { animation: glass-enter-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
+  .prism-stat-card:nth-child(2) { animation: glass-enter-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both; }
+  .prism-stat-card:nth-child(3) { animation: glass-enter-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+  .prism-stat-card:nth-child(4) { animation: glass-enter-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both; }
+}

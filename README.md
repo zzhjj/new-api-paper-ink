@@ -1,3 +1,23 @@
+# Gemini Prism · Unofficial New API UI customization
+
+> [!IMPORTANT]
+> This is an **unofficial UI customization derived from [New API](https://github.com/QuantumNous/new-api)**, not a gateway written from scratch. The core gateway, backend, and most frontend code originate from **QuantumNous and the New API contributors**. This fork is not an official release and is not affiliated with or endorsed by New API or Google/Gemini.
+>
+> Verified upstream baseline: [`v1.0.0-rc.51`](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.51), commit [`c9c6da2786b6a0912215127e78e28fbc6650c85f`](https://github.com/QuantumNous/new-api/commit/c9c6da2786b6a0912215127e78e28fbc6650c85f). **Gemini Prism is the current UI, replacing Paper & Ink / Shanshui Journal.**
+
+## Scope, attribution, and license
+
+- This update synchronizes the deployed Prism frontend and its fixes; it does **not** change the backend relative to the previous fork commit. The fork as a whole is **not frontend-only**: earlier changes include the optional API-key `status` search filter in the backend, the image studio, and response-time indicators. See [installation, compatibility, and verification notes](PAPER-INK.md).
+- The existing [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD-PARTY-LICENSES.md), and source copyrights remain applicable and unchanged. No replacement license is granted here. Observe AGPLv3 obligations, including source availability for modified network deployments.
+- Preserve **“Frontend design and development by New API contributors.”** and a visible [original project link](https://github.com/QuantumNous/new-api) in a prominent UI location, as required by NOTICE under AGPLv3 Section 7. This repository adds the explicit notice to the shared footer; **that attribution-only change is not yet deployed** by this source-sync operation.
+- Build this fork from source to obtain Prism. Upstream images, release badges, partner mentions, and screenshots retained below describe the upstream project, not a release or endorsement of this fork. Historical Shanshui previews are not current Prism screenshots.
+
+---
+
+## Retained upstream README (reference)
+
+The following original documentation and credits are retained for upstream context. Fork-specific installation and validation boundaries are documented in [PAPER-INK.md](PAPER-INK.md).
+
 <div align="center">
 
 ![new-api](/web/public/logo.png)
@@ -79,11 +99,13 @@ Use it to share authorized model access across a team, switch providers without 
 
 ## Screenshots
 
-**Paper & Ink · The Shanshui Journal** — [mobile cover](assets/screenshots/folio-mobile.jpg) · [edition notes](PAPER-INK.md)
+### Historical preview: Paper & Ink / Shanshui Journal (superseded)
+
+**Not the current Prism UI.** [Historical mobile cover](assets/screenshots/folio-mobile.jpg) · [current edition notes](PAPER-INK.md)
 
 [![纸墨 · 山水刊 / The Shanshui Journal](assets/screenshots/folio-cover.jpg)](assets/screenshots/folio-cover.jpg)
 
-### Upstream reference
+### Upstream reference (historical, not the current Prism UI)
 
 Accounts, channels, plugin installation states, usage, prices, and costs shown below are simulated data. The marketplace displays the official plugin catalog. Click an image to view it at full size.
 

@@ -42,16 +42,20 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
   return (
     <LayoutProvider>
       <SearchProvider>
-        <SidebarProvider defaultOpen={defaultOpen} className='flex-col'>
+        <SidebarProvider
+          defaultOpen={defaultOpen}
+          className='console-liquid-shell relative flex-col'
+        >
+          <div className='console-liquid-backdrop' aria-hidden='true' />
           <SkipToMain />
           <AppHeader />
-          <div className='flex min-h-0 w-full flex-1'>
+          <div className='relative z-10 flex min-h-0 w-full flex-1'>
             <AppSidebar />
             <SidebarInset
               id='content'
               tabIndex={-1}
               className={cn(
-                '@container/content',
+                '@container/content bg-transparent',
                 'h-[calc(100svh-var(--app-header-height,0px))]',
                 'min-h-0 min-w-0 overflow-hidden',
                 'peer-data-[variant=inset]:h-[calc(100svh-var(--app-header-height,0px)-(var(--spacing)*4))]'

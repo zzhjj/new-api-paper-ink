@@ -110,6 +110,10 @@ For commercial licensing, please contact support@quantumnous.com
   html {
     @apply overflow-x-hidden font-sans;
   }
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 18%, transparent);
+    color: var(--foreground);
+  }
   body {
     @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full;
     /* Font is driven by the theme's font axis via `--font-body`
@@ -743,6 +747,148 @@ For commercial licensing, please contact support@quantumnous.com
 
 @media (prefers-reduced-motion: reduce) {
   .auto-group-flow-border {
+    display: none;
+  }
+}
+
+/* iOS 27 Monochrome Liquid Glass cards */
+[data-slot='card'] {
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* Console monochrome light-field backdrop & global Liquid Glass primitives */
+.console-liquid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(40rem 30rem at 12% 10%, rgba(255, 255, 255, 0.9), transparent 72%),
+    radial-gradient(36rem 28rem at 88% 16%, rgba(120, 120, 132, 0.22), transparent 72%),
+    radial-gradient(32rem 28rem at 52% 72%, rgba(82, 82, 91, 0.14), transparent 74%),
+    radial-gradient(rgba(9, 9, 11, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .console-liquid-backdrop {
+  background-image:
+    radial-gradient(40rem 30rem at 12% 10%, rgba(255, 255, 255, 0.11), transparent 72%),
+    radial-gradient(36rem 28rem at 88% 16%, rgba(161, 161, 170, 0.11), transparent 72%),
+    radial-gradient(32rem 28rem at 52% 72%, rgba(255, 255, 255, 0.06), transparent 74%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+[data-slot='dialog-content'],
+[data-slot='sheet-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='popover-content'] {
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+[data-slot='table-header'] {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--table-header);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-pulse {
+    display: none;
+  }
+}
+
+/* Kinetic Liquid Glass motion layer */
+@keyframes liquid-field-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.01);
+  }
+}
+
+@keyframes pg-halo-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.32;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+@keyframes glass-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.console-liquid-backdrop {
+  animation: liquid-field-drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.pg-halo {
+  transform-origin: 400px 260px;
+  animation: pg-halo-pulse 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+[data-slot='button'][data-variant='default'],
+.liquid-sheen-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-slot='button'][data-variant='default']::after,
+.liquid-sheen-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+[data-slot='button'][data-variant='default']:hover::after,
+.liquid-sheen-btn:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-liquid-backdrop,
+  .pg-halo {
+    animation: none !important;
+  }
+  [data-slot='button'][data-variant='default']::after,
+  .liquid-sheen-btn::after {
     display: none;
   }
 }

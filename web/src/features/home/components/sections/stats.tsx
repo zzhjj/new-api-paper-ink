@@ -105,14 +105,15 @@ export function Stats(_props: StatsProps) {
   ]
 
   return (
-    <dl className='folio-stats folio-width'>
-      {stats.map((s, index) => (
-        <div key={s.label}>
-          <dt>{s.label}</dt>
-          <dd>
-            <span className='folio-stat-index' aria-hidden='true'>0{index + 1}</span>
+    <dl className='prism-stats-grid prism-width'>
+      {stats.map((s) => (
+        <div key={s.label} className='prism-stat-card flex flex-col gap-1.5'>
+          <dd className='text-foreground text-3xl font-bold tracking-tight sm:text-4xl'>
             <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
           </dd>
+          <dt className='text-muted-foreground text-xs leading-snug font-medium sm:text-sm'>
+            {s.label}
+          </dt>
         </div>
       ))}
     </dl>

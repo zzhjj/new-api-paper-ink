@@ -25,23 +25,69 @@ import { HeroTerminalDemo } from '../hero-terminal-demo'
 export function FieldNotes() {
   const { t } = useTranslation()
   return (
-    <section className='folio-notes folio-width' aria-labelledby='folio-notes-title'>
+    <section
+      className='prism-notes-grid prism-width'
+      aria-labelledby='prism-notes-title'
+    >
       <div className='min-w-0'>
-        <p className='folio-kicker'><span aria-hidden='true'>A</span> {t('Example')}</p>
-        <h2 id='folio-notes-title' className='folio-section-title'>{t('Request & Response')}</h2>
-        <div className='folio-apps'>
-          <h3>{t('Supported Applications')}</h3>
-          <p>{t('Supports one-click configuration and perfectly adapts to NewAPI multi-protocol configuration.')}</p>
-          <a href='https://cherry-ai.com' target='_blank' rel='noopener noreferrer'>
-            <CherryStudio.Color size={21} aria-hidden='true' /> Cherry Studio <ArrowUpRight aria-hidden='true' />
-          </a>
-          <a href='https://ccswitch.io' target='_blank' rel='noopener noreferrer'>
-            <span className='folio-monogram' aria-hidden='true'>CC</span> CC Switch <ArrowUpRight aria-hidden='true' />
-          </a>
-          <span className='folio-more'><Ellipsis size={18} aria-hidden='true' /> {t('More Apps')}</span>
+        <span className='prism-kicker'>{t('Example')}</span>
+        <h2
+          id='prism-notes-title'
+          className='mt-3.5 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl'
+        >
+          {t('Request & Response')}
+        </h2>
+
+        <div className='mt-6 max-w-md'>
+          <h3 className='text-sm font-semibold'>{t('Supported Applications')}</h3>
+          <p className='text-muted-foreground mt-1.5 mb-4 text-sm leading-relaxed'>
+            {t(
+              'Supports one-click configuration and perfectly adapts to NewAPI multi-protocol configuration.'
+            )}
+          </p>
+
+          <div className='flex flex-col gap-2.5'>
+            <a
+              href='https://cherry-ai.com'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='prism-app-card group'
+            >
+              <span className='bg-muted flex size-8 shrink-0 items-center justify-center rounded-lg'>
+                <CherryStudio.Color size={20} aria-hidden='true' />
+              </span>
+              <span>Cherry Studio</span>
+              <ArrowUpRight
+                className='text-muted-foreground group-hover:text-primary ms-auto size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                aria-hidden='true'
+              />
+            </a>
+
+            <a
+              href='https://ccswitch.io'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='prism-app-card group'
+            >
+              <span className='bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold'>
+                CC
+              </span>
+              <span>CC Switch</span>
+              <ArrowUpRight
+                className='text-muted-foreground group-hover:text-primary ms-auto size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                aria-hidden='true'
+              />
+            </a>
+
+            <div className='border-border/70 text-muted-foreground flex items-center gap-2.5 rounded-xl border border-dashed px-3.5 py-2.5 text-sm'>
+              <Ellipsis size={18} aria-hidden='true' />
+              <span>{t('More Apps')}</span>
+            </div>
+          </div>
         </div>
       </div>
-      <HeroTerminalDemo className='folio-terminal' />
+
+      <HeroTerminalDemo className='max-w-none' />
     </section>
   )
 }

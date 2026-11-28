@@ -55,7 +55,7 @@ export function AppSidebar() {
       {view && <SidebarViewHeader view={view} />}
 
       <SidebarContent
-        className='console-spine py-2'
+        className='console-nav-surface py-2'
         role='navigation'
         aria-label={t('Sidebar')}
       >

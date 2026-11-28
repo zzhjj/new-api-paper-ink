@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="mono-bg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#f4f4f5"/>
+    </linearGradient>
+    <radialGradient id="mono-vignette" cx="50%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#09090b" stop-opacity="0.06"/>
+      <stop offset="65%" stop-color="#09090b" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="core-obsidian" x1="326" y1="182" x2="474" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <filter id="mono-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#09090b" flood-opacity="0.06"/>
+    </filter>
+    <filter id="core-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#09090b" flood-opacity="0.24"/>
+    </filter>
+    <pattern id="mono-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.95" fill="#09090b" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="520" rx="20" fill="url(#mono-bg)"/>
+  <rect width="800" height="520" rx="20" fill="url(#mono-dots)"/>
+  <circle cx="400" cy="260" r="245" fill="url(#mono-vignette)"/>
+
+  <!-- Precision architectural rings -->
+  <circle cx="400" cy="260" r="118" stroke="#09090b" stroke-opacity="0.12" stroke-dasharray="3 6"/>
+  <circle cx="400" cy="260" r="172" stroke="#09090b" stroke-opacity="0.07"/>
+
+  <!-- Routing paths: Left -> Core -->
+  <path d="M 192 178 C 255 178, 268 242, 326 254" stroke="#71717a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 192 260 L 326 260" stroke="#18181b" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 192 342 C 255 342, 268 278, 326 266" stroke="#71717a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Routing paths: Core -> Providers -->
+  <path d="M 474 246 C 534 238, 545 122, 604 122" stroke="#52525b" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 474 255 C 532 252, 548 214, 604 214" stroke="#18181b" stroke-opacity="0.8" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M 474 265 C 532 268, 548 306, 604 306" stroke="#52525b" stroke-opacity="0.6" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M 474 274 C 534 282, 545 398, 604 398" stroke="#71717a" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Signal nodes -->
+  <circle cx="262" cy="260" r="3.5" fill="#09090b"/>
+  <circle cx="542" cy="228" r="3.2" fill="#09090b"/>
+  <circle cx="536" cy="288" r="3" fill="#52525b"/>
+
+  <!-- Left Client Nodes -->
+  <g filter="url(#mono-shadow)">
+    <rect x="44" y="148" width="148" height="60" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
+    <rect x="58" y="164" width="28" height="28" rx="8" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <path d="M68 174l-4 4 4 4M76 174l4 4-4 4" stroke="#18181b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="96" y="175" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">SDK / Apps</text>
+    <text x="96" y="191" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">/v1/chat</text>
+  </g>
+
+  <g filter="url(#mono-shadow)">
+    <rect x="44" y="230" width="148" height="60" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="1.25"/>
+    <rect x="58" y="246" width="28" height="28" rx="8" fill="#09090b"/>
+    <path d="M67 260h10M72 255v10" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="96" y="257" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">AI Agents</text>
+    <text x="96" y="273" fill="#52525b" font-family="ui-monospace, monospace" font-size="10">sk-•••• · SSE</text>
+  </g>
+
+  <g filter="url(#mono-shadow)">
+    <rect x="44" y="312" width="148" height="60" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
+    <rect x="58" y="328" width="28" height="28" rx="8" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <circle cx="72" cy="342" r="4.5" stroke="#18181b" stroke-width="1.7"/>
+    <text x="96" y="339" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">CLI / IDE</text>
+    <text x="96" y="355" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">/v1/responses</text>
+  </g>
+
+  <!-- Central Obsidian Gateway Core -->
+  <g filter="url(#core-shadow)">
+    <rect x="326" y="182" width="148" height="156" rx="26" fill="url(#core-obsidian)"/>
+    <rect x="327" y="183" width="146" height="154" rx="25" stroke="#ffffff" stroke-opacity="0.16"/>
+    <polygon points="400,210 428,226 428,258 400,274 372,258 372,226" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.4"/>
+    <polygon points="400,222 418,232 418,252 400,262 382,252 382,232" fill="#fafafa"/>
+    <text x="400" y="299" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="-0.02em">New API</text>
+    <text x="400" y="317" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="0.09em">UNIFIED GATEWAY</text>
+  </g>
+
+  <!-- Floating Status Pill -->
+  <g filter="url(#mono-shadow)">
+    <rect x="322" y="122" width="156" height="32" rx="16" fill="#ffffff" stroke="#e4e4e7"/>
+    <circle cx="340" cy="138" r="3.5" fill="#18181b"/>
+    <text x="352" y="142" fill="#09090b" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">200 OK · 18ms</text>
+  </g>
+
+  <!-- Right Upstream Provider Nodes -->
+  <g filter="url(#mono-shadow)">
+    <rect x="604" y="94" width="152" height="56" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
+    <circle cx="626" cy="122" r="9" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <circle cx="626" cy="122" r="3.2" fill="#09090b"/>
+    <text x="644" y="119" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">OpenAI</text>
+    <text x="644" y="135" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">GPT · o-series</text>
+  </g>
+
+  <g filter="url(#mono-shadow)">
+    <rect x="604" y="186" width="152" height="56" rx="14" fill="#ffffff" stroke="#d4d4d8"/>
+    <circle cx="626" cy="214" r="9" fill="#09090b"/>
+    <circle cx="626" cy="214" r="3" fill="#fafafa"/>
+    <text x="644" y="211" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Anthropic</text>
+    <text x="644" y="227" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">Claude · Messages</text>
+  </g>
+
+  <g filter="url(#mono-shadow)">
+    <rect x="604" y="278" width="152" height="56" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
+    <circle cx="626" cy="306" r="9" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <circle cx="626" cy="306" r="3.2" fill="#52525b"/>
+    <text x="644" y="303" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Google</text>
+    <text x="644" y="319" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">Gemini · Vertex</text>
+  </g>
+
+  <g filter="url(#mono-shadow)">
+    <rect x="604" y="370" width="152" height="56" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
+    <circle cx="626" cy="398" r="9" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <circle cx="626" cy="398" r="3.2" fill="#71717a"/>
+    <text x="644" y="395" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">DeepSeek &amp; 50+</text>
+    <text x="644" y="411" fill="#71717a" font-family="ui-monospace, monospace" font-size="10">Auto Load-Balance</text>
+  </g>
+
+  <!-- Bottom architectural tag -->
+  <rect x="266" y="456" width="268" height="28" rx="14" fill="#ffffff" fill-opacity="0.9" stroke="#e4e4e7"/>
+  <text x="400" y="474" text-anchor="middle" fill="#52525b" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.06em">UNIFIED PROTOCOL · ZERO-LOCKIN ROUTING</text>
+</svg>

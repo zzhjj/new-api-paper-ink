@@ -81,7 +81,7 @@ export function SectionPageLayout(props: SectionPageLayoutProps) {
   return (
     <PageFooterProvider container={footerContainer}>
       <Main>
-        <header className='console-folio border-border relative mx-3 mb-2 shrink-0 border-b pt-3 pb-2 sm:mx-4 sm:mb-3 sm:pt-4 sm:pb-3'>
+        <header className='console-page-header border-border/75 relative mx-3 mb-2 shrink-0 border-b pt-3.5 pb-2.5 sm:mx-5 sm:mb-3.5 sm:pt-4 sm:pb-3.5'>
           {breadcrumb != null && (
             <div className='mb-2 sm:mb-3'>{breadcrumb}</div>
           )}
@@ -93,7 +93,7 @@ export function SectionPageLayout(props: SectionPageLayoutProps) {
                   : 'min-w-0 flex-[1_1_10rem]'
               }
             >
-              <h1 className='font-serif text-xl leading-tight font-medium tracking-tight wrap-anywhere sm:text-2xl'>
+              <h1 className='text-xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-2xl'>
                 {title}
               </h1>
             </div>

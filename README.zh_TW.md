@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **Unofficial Gemini Prism UI customization derived from [New API](https://github.com/QuantumNous/new-api).** The core gateway, backend, and most frontend code are by QuantumNous and New API contributors, not original work of this fork. Not an official or endorsed New API / Google Gemini product. Baseline: `v1.0.0-rc.51` (`c9c6da2786b6a0912215127e78e28fbc6650c85f`). Prism replaces the historical Shanshui UI. Earlier fork changes also include backend token-status filtering, an image studio, and response-time indicators; only this Prism upgrade is frontend-only.
+>
+> [Current fork notes](PAPER-INK.md) take precedence. The following README, badges, partners, images, and screenshots are retained **upstream reference**, not this fork's current release or endorsement. Preserve [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD-PARTY-LICENSES.md), and the visible UI notice **“Frontend design and development by New API contributors.”** with the upstream link. No replacement license. The new explicit footer notice is source-only and has not been deployed by this sync.
+
+---
+
+## Retained upstream README (reference)
+
 <div align="center">
 
 ![new-api](/web/public/logo.png)

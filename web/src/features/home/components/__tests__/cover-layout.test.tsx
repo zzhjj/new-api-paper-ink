@@ -25,7 +25,7 @@ import { STATUS_QUERY_KEY } from '@/lib/status-query'
 
 import { Hero } from '../sections/hero'
 
-it('keeps the cover plate before the entry links in narrow-screen reading order', async () => {
+it('keeps the cover visual before the entry links in narrow-screen reading order', async () => {
   const client = new QueryClient()
   client.setQueryData(STATUS_QUERY_KEY, { docs_link: '/docs' })
   const router = createRouter({
@@ -34,8 +34,9 @@ it('keeps the cover plate before the entry links in narrow-screen reading order'
   })
   render(<QueryClientProvider client={client}><RouterProvider router={router} /></QueryClientProvider>)
   const cover = await screen.findByRole('region', { name: /One gateway/ })
-  const plate = within(cover).getByRole('img', { name: /River Folio/ })
-  expect(plate).toHaveAttribute('src', '/ink-folio.svg')
-  const action = within(cover).getByRole('link', { name: 'Get Started' })
-  expect(plate.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  const visual = within(cover).getByRole('img', { name: /Prism Gateway/ })
+  const action = within(cover).getByRole('button', { name: 'Get Started' })
+  expect(action.tagName).toBe('A')
+  expect(action).toHaveAttribute('href', '/sign-up')
+  expect(visual.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })

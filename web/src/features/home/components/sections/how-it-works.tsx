@@ -26,60 +26,63 @@ export function HowItWorks() {
 
   const steps = [
     {
-      num: '1',
+      num: '01',
       title: t('Configure'),
       desc: t(
         'Add your API keys, set up channels and configure access permissions'
       ),
-      icon: <Settings className='size-6' strokeWidth={1.5} />,
+      icon: <Settings className='size-5' strokeWidth={1.7} />,
     },
     {
-      num: '2',
+      num: '02',
       title: t('Connect'),
       desc: t(
         'Connect through OpenAI, Claude, Gemini, and other compatible API routes'
       ),
-      icon: <Zap className='size-6' strokeWidth={1.5} />,
+      icon: <Zap className='size-5' strokeWidth={1.7} />,
     },
     {
-      num: '3',
+      num: '03',
       title: t('Monitor'),
       desc: t('Track usage, costs and performance with real-time analytics'),
-      icon: <BarChart3 className='size-6' strokeWidth={1.5} />,
+      icon: <BarChart3 className='size-5' strokeWidth={1.7} />,
     },
   ]
 
   return (
-    <section className='border-border/40 relative z-10 border-t px-4 py-12 sm:px-6 md:py-20'>
-      <div className='mx-auto max-w-6xl'>
-        <AnimateInView className='mb-8 md:mb-10'>
-          <p className='border-foreground text-muted-foreground mb-4 flex items-center gap-3 border-t pt-2 font-mono text-[11px] tracking-wider uppercase'>
-            <span aria-hidden='true'>03 /</span>
-            {t('How It Works')}
-          </p>
-          <h2 className='text-2xl font-serif font-medium tracking-tight md:text-4xl'>
+    <section className='border-border/60 relative z-10 border-t px-4 py-14 sm:px-6 md:py-22'>
+      <div className='prism-width'>
+        <AnimateInView className='mb-10 md:mb-12'>
+          <span className='prism-kicker'>{t('How It Works')}</span>
+          <h2 className='mt-3.5 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl'>
             {t('Three steps to get started')}
           </h2>
         </AnimateInView>
 
-        <div className='grid gap-8 md:grid-cols-3 md:gap-12'>
+        <div className='relative grid gap-6 md:grid-cols-3 md:gap-8'>
+          <div
+            aria-hidden='true'
+            className='border-border/80 pointer-events-none absolute top-9 right-[16%] left-[16%] hidden border-t border-dashed md:block'
+          />
           {steps.map((step, i) => (
             <AnimateInView
               key={step.num}
-              delay={i * 150}
+              delay={i * 120}
               animation='fade-up'
-              className='relative flex flex-col items-center text-center'
+              className='bg-card border-border/80 relative flex flex-col items-center rounded-2xl border p-7 text-center shadow-xs'
             >
-              <div className='relative mb-6'>
-                <div className='text-muted-foreground border-border/50 bg-muted/30 flex size-16 items-center justify-center rounded-2xl border transition-colors'>
+              <div className='relative mb-5'>
+                <div className='border-primary/20 bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl border'>
                   {step.icon}
                 </div>
-                <div className='bg-foreground text-background absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full text-xs font-bold'>
+                <span className='bg-primary text-primary-foreground absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 font-mono text-[11px] font-bold shadow-xs'>
                   {step.num}
-                </div>
+                </span>
               </div>
-              <h3 className='mb-2 text-base font-semibold'>{step.title}</h3>
-              <p className='text-muted-foreground max-w-[240px] text-sm leading-relaxed'>
+              <h3 className='mb-2 text-base font-semibold tracking-tight'>
+                {step.title}
+              </h3>
+              <p className='text-muted-foreground max-w-[260px] text-sm leading-relaxed'>
                 {step.desc}
               </p>
             </AnimateInView>
