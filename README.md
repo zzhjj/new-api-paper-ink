@@ -1,4 +1,6 @@
-# Gemini Prism · Unofficial New API UI customization
+# Prism Jade · Unofficial New API UI customization
+
+[简体中文](README.zh_CN.md) · [Install and verify Jade](PRISM-JADE.md)
 
 > [!IMPORTANT]
 > This is an **unofficial UI customization derived from [New API](https://github.com/QuantumNous/new-api)**, not a gateway written from scratch. The core gateway, backend, and most frontend code originate from **QuantumNous and the New API contributors**. This fork is not an official release and is not affiliated with or endorsed by New API or Google/Gemini.
@@ -9,7 +11,7 @@
 
 ## Scope, attribution, and license
 
-- This update synchronizes the deployed Prism frontend and its fixes; it does **not** change the backend relative to the previous fork commit. The fork as a whole is **not frontend-only**: earlier changes include the optional API-key `status` search filter in the backend, the image studio, and response-time indicators. See [installation, compatibility, and verification notes](PAPER-INK.md).
+- This update synchronizes the deployed Prism frontend and its fixes; it does **not** change the backend relative to the previous fork commit. The fork as a whole is **not frontend-only**: earlier changes include the optional API-key `status` search filter in the backend, the image studio, and response-time indicators. See [installation, compatibility, and verification notes](PRISM-JADE.md).
 - The existing [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD-PARTY-LICENSES.md), and source copyrights remain applicable and unchanged. No replacement license is granted here. Observe AGPLv3 obligations, including source availability for modified network deployments.
 - Preserve **“Frontend design and development by New API contributors.”** and a visible [original project link](https://github.com/QuantumNous/new-api) in a prominent UI location, as required by NOTICE under AGPLv3 Section 7. The deployed Jade release includes the explicit shared-footer notice.
 - Build this fork from source to obtain Prism. Upstream images, release badges, partner mentions, and screenshots retained below describe the upstream project, not a release or endorsement of this fork. Historical Shanshui previews are not current Prism screenshots.
@@ -18,7 +20,7 @@
 
 ## Retained upstream README (reference)
 
-The following original documentation and credits are retained for upstream context. Fork-specific installation and validation boundaries are documented in [PAPER-INK.md](PAPER-INK.md).
+The following original documentation and credits are retained for upstream context. Fork-specific installation and validation boundaries are documented in [Jade guide](PRISM-JADE.md).
 
 <div align="center">
 

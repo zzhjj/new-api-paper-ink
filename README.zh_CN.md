@@ -1,4 +1,6 @@
-# Gemini Prism · 基于 New API 的非官方 UI 定制版
+# Prism 青玉 · 基于 New API 的非官方 UI 定制版
+
+[English](README.md) · [安装与验收青玉版](PRISM-JADE.zh_CN.md)
 
 > [!IMPORTANT]
 > 本仓库是 **[New API](https://github.com/QuantumNous/new-api) 的非官方 UI 定制衍生版**，不是从零原创的 AI 网关。核心网关、后端及绝大多数前端代码来自 **QuantumNous 与 New API contributors**；本 fork 仅对已有项目做定制，不代表 New API 官方发布，也未经 New API 或 Google/Gemini 官方认可或背书。
@@ -9,7 +11,7 @@
 
 ## 定制范围、归属与许可
 
-- 本次同步已部署的 Prism 前端及其修复，**相对本 fork 上一提交没有修改后端**。但整个 fork 并非只有前端改动：此前还增加了密钥搜索 `status` 筛选的后端扩展、生图台与响应时延提示，详见[安装、兼容与验证说明](PAPER-INK.md)。
+- 本次同步已部署的 Prism 前端及其修复，**相对本 fork 上一提交没有修改后端**。但整个 fork 并非只有前端改动：此前还增加了密钥搜索 `status` 筛选的后端扩展、生图台与响应时延提示，详见[安装、兼容与验证说明](PRISM-JADE.zh_CN.md)。
 - 原有 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[第三方许可](THIRD-PARTY-LICENSES.md) 与源码版权声明完整保留，不另设或替换许可。使用和分发须遵守 AGPLv3，包括修改版本通过网络提供服务时的对应源码提供义务。
 - 按 NOTICE 中 AGPLv3 Section 7 附加条款，显著 UI 位置须保留原文 **“Frontend design and development by New API contributors.”** 及可见的[原项目链接](https://github.com/QuantumNous/new-api)。已上线的青玉版在共享页脚保留这句署名及原项目链接。
 - 获取 Prism 应从本仓库源码构建。下文保留的上游镜像、发布徽章、合作伙伴与截图均属于上游资料，不代表本 fork 的发布、合作或官方认可；旧山水预览不代表当前 Prism 界面。
@@ -18,7 +20,7 @@
 
 ## 保留的上游 README（参考资料）
 
-以下原始说明与致谢保留用于介绍上游项目。本 fork 的安装方式和验证边界以 [PAPER-INK.md](PAPER-INK.md) 为准。
+以下原始说明与致谢保留用于介绍上游项目。本 fork 的安装方式和验证边界以 [青玉版指南](PRISM-JADE.zh_CN.md) 为准。
 
 <div align="center">
 

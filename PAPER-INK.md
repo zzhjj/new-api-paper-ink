@@ -2,6 +2,8 @@
 
 本说明沿用历史文件名 `PAPER-INK.md`，当前界面为 **Gemini Prism**，不是旧「纸墨 · 山水刊」。核心网关、后端及绝大多数前端代码来自 [QuantumNous/new-api](https://github.com/QuantumNous/new-api) 与其贡献者；本 fork 并非从零原创，也不是 New API 或 Google/Gemini 官方产品或认可版本。
 
+当前操作指南：[简体中文](PRISM-JADE.zh_CN.md) · [English](PRISM-JADE.md)。以下保留旧文件名，以兼容已有链接。
+
 ## 当前发布：Prism 青玉（2026-12-01）
 
 前端已通过隔离及正式站点验收；共享页脚署名随青玉版上线。相对上一版不改后端、鉴权及依赖。以下为上一版 Prism 的历史记录。
