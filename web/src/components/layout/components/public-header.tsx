@@ -207,7 +207,7 @@ export function PublicHeader(props: PublicHeaderProps) {
   return (
     <>
       <header className='pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6'>
-        <div className='pointer-events-auto mx-auto max-w-6xl rounded-full border border-border/80 bg-card/70 px-4 shadow-[var(--glass-highlight),var(--glass-shadow)] backdrop-blur-2xl backdrop-saturate-180 transition-all sm:px-5'>
+        <div className='prism-chrome pointer-events-auto mx-auto max-w-6xl rounded-full border border-border/80 px-4 sm:px-5'>
           <nav className='flex h-13 items-center justify-between gap-2'>
             {/* Logo */}
             <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1 lg:min-w-36'>
@@ -265,7 +265,7 @@ export function PublicHeader(props: PublicHeaderProps) {
                     disabled={link.disabled}
                     onClick={(event) => handleNavLinkClick(event, link)}
                     className={cn(
-                      'relative min-w-0 truncate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200',
+                      'relative isolate min-w-0 truncate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200',
                       isActive
                         ? 'text-foreground font-semibold'
                         : 'text-muted-foreground hover:text-foreground',
@@ -363,7 +363,7 @@ export function PublicHeader(props: PublicHeaderProps) {
       <div
         hidden={!mobileOpen}
         id={menuId}
-        className='bg-card fixed inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b shadow-sm lg:hidden'
+        className='bg-background fixed inset-x-0 top-14 z-40 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b shadow-sm lg:hidden'
       >
         <div className='mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6'>
           <nav className='flex flex-col gap-1'>

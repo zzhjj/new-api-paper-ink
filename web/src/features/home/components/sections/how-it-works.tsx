@@ -69,7 +69,7 @@ export function HowItWorks() {
               key={step.num}
               delay={i * 120}
               animation='fade-up'
-              className='bg-card border-border/80 relative flex flex-col items-center rounded-2xl border p-7 text-center shadow-xs'
+              className='prism-glass flex flex-col items-center rounded-2xl border p-7 text-center'
             >
               <div className='relative mb-5'>
                 <div className='border-primary/20 bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl border'>

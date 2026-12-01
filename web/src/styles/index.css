@@ -115,7 +115,7 @@ For commercial licensing, please contact support@quantumnous.com
     color: var(--foreground);
   }
   body {
-    @apply bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar min-h-svh w-full;
+    @apply bg-background text-foreground min-h-svh w-full;
     /* Font is driven by the theme's font axis via `--font-body`
      * (defined in theme.css, swapped by `[data-theme-font='...']` blocks
      * in theme-presets.css). Defaults to the browser's sans-serif. */
@@ -751,33 +751,9 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 
-/* iOS 27 Monochrome Liquid Glass cards */
+/* Cards share a refractive edge, not a backdrop filter per grid cell. */
 [data-slot='card'] {
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
-}
-
-/* Console monochrome light-field backdrop & global Liquid Glass primitives */
-.console-liquid-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(40rem 30rem at 12% 10%, rgba(255, 255, 255, 0.9), transparent 72%),
-    radial-gradient(36rem 28rem at 88% 16%, rgba(120, 120, 132, 0.22), transparent 72%),
-    radial-gradient(32rem 28rem at 52% 72%, rgba(82, 82, 91, 0.14), transparent 74%),
-    radial-gradient(rgba(9, 9, 11, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
-}
-
-.dark .console-liquid-backdrop {
-  background-image:
-    radial-gradient(40rem 30rem at 12% 10%, rgba(255, 255, 255, 0.11), transparent 72%),
-    radial-gradient(36rem 28rem at 88% 16%, rgba(161, 161, 170, 0.11), transparent 72%),
-    radial-gradient(32rem 28rem at 52% 72%, rgba(255, 255, 255, 0.06), transparent 74%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 [data-slot='dialog-content'],
@@ -845,11 +821,6 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 
-.console-liquid-backdrop {
-  animation: liquid-field-drift 20s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
 .pg-halo {
   transform-origin: 400px 260px;
   animation: pg-halo-pulse 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
@@ -883,7 +854,6 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .console-liquid-backdrop,
   .pg-halo {
     animation: none !important;
   }

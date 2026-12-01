@@ -52,7 +52,7 @@ export function Features(_props: FeaturesProps) {
             (name) => (
               <div
                 key={name}
-                className='border-border/70 bg-muted/40 text-foreground/80 hover:border-primary/40 hover:bg-primary/5 hover:text-primary flex items-center justify-center rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200'
+                className='prism-chip text-foreground/90 hover:text-primary flex items-center justify-center rounded-xl px-3 py-2 text-xs font-medium'
               >
                 {name}
               </div>
@@ -195,7 +195,7 @@ export function Features(_props: FeaturesProps) {
               key={f.id}
               delay={i * 90}
               animation='scale-in'
-              className={`bg-card border-border/80 hover:border-primary/35 group rounded-2xl border p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md md:p-7 ${f.span}`}
+              className={`prism-glass group rounded-2xl border p-6 md:p-7 ${f.span}`}
             >
               <div className='mb-3 flex items-center gap-3'>
                 <span className='bg-primary/10 flex size-8 items-center justify-center rounded-xl'>

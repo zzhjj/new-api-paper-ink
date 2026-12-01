@@ -5,11 +5,13 @@
 >
 > Verified upstream baseline: [`v1.0.0-rc.51`](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.51), commit [`c9c6da2786b6a0912215127e78e28fbc6650c85f`](https://github.com/QuantumNous/new-api/commit/c9c6da2786b6a0912215127e78e28fbc6650c85f). **Gemini Prism is the current UI, replacing Paper & Ink / Shanshui Journal.**
 
+**Current release: Prism Jade.** The page container is transparent, glass surfaces follow the pointer, and the document retains a solid light or dark background.
+
 ## Scope, attribution, and license
 
 - This update synchronizes the deployed Prism frontend and its fixes; it does **not** change the backend relative to the previous fork commit. The fork as a whole is **not frontend-only**: earlier changes include the optional API-key `status` search filter in the backend, the image studio, and response-time indicators. See [installation, compatibility, and verification notes](PAPER-INK.md).
 - The existing [LICENSE](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD-PARTY-LICENSES.md), and source copyrights remain applicable and unchanged. No replacement license is granted here. Observe AGPLv3 obligations, including source availability for modified network deployments.
-- Preserve **“Frontend design and development by New API contributors.”** and a visible [original project link](https://github.com/QuantumNous/new-api) in a prominent UI location, as required by NOTICE under AGPLv3 Section 7. This repository adds the explicit notice to the shared footer; **that attribution-only change is not yet deployed** by this source-sync operation.
+- Preserve **“Frontend design and development by New API contributors.”** and a visible [original project link](https://github.com/QuantumNous/new-api) in a prominent UI location, as required by NOTICE under AGPLv3 Section 7. The deployed Jade release includes the explicit shared-footer notice.
 - Build this fork from source to obtain Prism. Upstream images, release badges, partner mentions, and screenshots retained below describe the upstream project, not a release or endorsement of this fork. Historical Shanshui previews are not current Prism screenshots.
 
 ---

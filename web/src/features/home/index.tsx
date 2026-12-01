@@ -29,6 +29,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { CTA, Features, Hero, HowItWorks, Stats } from './components'
 import { FieldNotes } from './components/sections/field-notes'
 import { useHomePageContent } from './hooks'
+import { bindPrismGlass } from './lib/prism-glass'
 import './prism.css'
 
 export function Home() {
@@ -116,7 +117,7 @@ export function Home() {
 
   return (
     <PublicLayout showMainContainer={false}>
-      <main className='prism-home'>
+      <main ref={bindPrismGlass} className='prism-home'>
         <Hero isAuthenticated={isAuthenticated} />
         <Stats />
         <FieldNotes />

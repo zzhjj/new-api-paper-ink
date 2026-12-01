@@ -55,7 +55,7 @@ export function Hero(props: HeroProps) {
         </div>
 
         <figure className='prism-hero-visual'>
-          <div className='prism-visual-frame'>
+          <div className='prism-visual-frame prism-glass'>
             <PrismGatewayVisual />
             <figcaption className='prism-visual-meta'>
               <span className='inline-flex items-center gap-1.5'>

@@ -39,26 +39,9 @@ export function CTA(props: CTAProps) {
     <section className='relative z-10 px-4 py-14 sm:px-6 md:py-20'>
       <div className='prism-width'>
         <AnimateInView
-          className='border-border bg-card relative overflow-hidden rounded-3xl border px-7 py-12 shadow-sm sm:px-12 md:py-16'
+          className='prism-glass overflow-hidden rounded-3xl border px-7 py-12 sm:px-12 md:py-16'
           animation='scale-in'
         >
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl'
-            style={{
-              background:
-                'radial-gradient(circle, color-mix(in oklch, var(--foreground) 7%, transparent) 0%, transparent 70%)',
-            }}
-          />
-          <div
-            aria-hidden='true'
-            className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full blur-3xl'
-            style={{
-              background:
-                'radial-gradient(circle, color-mix(in oklch, var(--foreground) 5%, transparent) 0%, transparent 70%)',
-            }}
-          />
-
           <div className='relative grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]'>
             <div>
               <h2 className='text-3xl leading-tight font-bold tracking-tight md:text-4xl'>
@@ -81,7 +64,7 @@ export function CTA(props: CTAProps) {
                 render={<Link to='/sign-up' />}
               >
                 {t('Get Started')}
-                <ArrowRight className='ml-1 size-4 transition-transform duration-200 group-hover:translate-x-0.5' />
+                <ArrowRight className='ml-1 size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5' />
               </Button>
               <Button
                 size='lg'

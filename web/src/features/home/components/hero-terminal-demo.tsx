@@ -171,7 +171,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
 
   return (
     <div className={cn('mx-auto w-full max-w-2xl', props.className)}>
-      <div className='bg-card border-border/85 min-w-0 overflow-hidden rounded-2xl border shadow-lg shadow-slate-900/5 dark:shadow-black/30'>
+      <div className='prism-glass min-w-0 overflow-hidden rounded-2xl border'>
         <div className='bg-muted/45 flex flex-wrap items-center gap-1 border-b px-3 py-2'>
           {API_DEMOS.map((item, index) => {
             const isActive = index === activeIndex

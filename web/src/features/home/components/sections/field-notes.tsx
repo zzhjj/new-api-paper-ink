@@ -51,14 +51,14 @@ export function FieldNotes() {
               href='https://cherry-ai.com'
               target='_blank'
               rel='noopener noreferrer'
-              className='prism-app-card group'
+              className='prism-app-card prism-glass group'
             >
               <span className='bg-muted flex size-8 shrink-0 items-center justify-center rounded-lg'>
                 <CherryStudio.Color size={20} aria-hidden='true' />
               </span>
               <span>Cherry Studio</span>
               <ArrowUpRight
-                className='text-muted-foreground group-hover:text-primary ms-auto size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                className='text-muted-foreground group-hover:text-primary ms-auto size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5'
                 aria-hidden='true'
               />
             </a>
@@ -67,14 +67,14 @@ export function FieldNotes() {
               href='https://ccswitch.io'
               target='_blank'
               rel='noopener noreferrer'
-              className='prism-app-card group'
+              className='prism-app-card prism-glass group'
             >
               <span className='bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold'>
                 CC
               </span>
               <span>CC Switch</span>
               <ArrowUpRight
-                className='text-muted-foreground group-hover:text-primary ms-auto size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                className='text-muted-foreground group-hover:text-primary ms-auto size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5'
                 aria-hidden='true'
               />
             </a>

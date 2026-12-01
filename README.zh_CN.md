@@ -5,11 +5,13 @@
 >
 > 已核对上游基线：[`v1.0.0-rc.51`](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.51)，提交 [`c9c6da2786b6a0912215127e78e28fbc6650c85f`](https://github.com/QuantumNous/new-api/commit/c9c6da2786b6a0912215127e78e28fbc6650c85f)。**当前界面为 Gemini Prism，已取代此前的「纸墨 · 山水刊」风格。**
 
+**当前版本：Prism 青玉。** 页面容器透明，玻璃面板随指针呈现折射高光；网页底层仍保留浅色或深色实底。
+
 ## 定制范围、归属与许可
 
 - 本次同步已部署的 Prism 前端及其修复，**相对本 fork 上一提交没有修改后端**。但整个 fork 并非只有前端改动：此前还增加了密钥搜索 `status` 筛选的后端扩展、生图台与响应时延提示，详见[安装、兼容与验证说明](PAPER-INK.md)。
 - 原有 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[第三方许可](THIRD-PARTY-LICENSES.md) 与源码版权声明完整保留，不另设或替换许可。使用和分发须遵守 AGPLv3，包括修改版本通过网络提供服务时的对应源码提供义务。
-- 按 NOTICE 中 AGPLv3 Section 7 附加条款，显著 UI 位置须保留原文 **“Frontend design and development by New API contributors.”** 及可见的[原项目链接](https://github.com/QuantumNous/new-api)。本次在公共页脚源码中补齐明确署名；**这项署名补充尚未部署，本次源码同步没有更新线上服务**。
+- 按 NOTICE 中 AGPLv3 Section 7 附加条款，显著 UI 位置须保留原文 **“Frontend design and development by New API contributors.”** 及可见的[原项目链接](https://github.com/QuantumNous/new-api)。已上线的青玉版在共享页脚保留这句署名及原项目链接。
 - 获取 Prism 应从本仓库源码构建。下文保留的上游镜像、发布徽章、合作伙伴与截图均属于上游资料，不代表本 fork 的发布、合作或官方认可；旧山水预览不代表当前 Prism 界面。
 
 ---

@@ -71,7 +71,7 @@ export function NavGroup({
 
   return (
     <SidebarGroup className='px-2 py-1 group-data-[collapsible=icon]:px-1.5'>
-      <SidebarGroupLabel className='text-muted-foreground/75 px-2.5 text-[11px] font-semibold tracking-wider uppercase'>
+      <SidebarGroupLabel className='text-muted-foreground px-2.5 text-[11px] font-semibold tracking-wider uppercase'>
         {title}
       </SidebarGroupLabel>
       <SidebarMenu>

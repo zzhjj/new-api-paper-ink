@@ -44,9 +44,8 @@ export function AuthenticatedLayout(props: AuthenticatedLayoutProps) {
       <SearchProvider>
         <SidebarProvider
           defaultOpen={defaultOpen}
-          className='console-liquid-shell relative flex-col'
+          className='prism-layout relative flex-col'
         >
-          <div className='console-liquid-backdrop' aria-hidden='true' />
           <SkipToMain />
           <AppHeader />
           <div className='relative z-10 flex min-h-0 w-full flex-1'>
